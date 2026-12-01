@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Mock-up: Peddlers 30A category and product page</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&family=Space+Mono:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+<style>
+/* Colours and font stacks copied from the live shop theme */
+:root{--p1:#3959ba;--p2:#62b1ea;--p3:#01009a;--s1:#efefef;--s3:#d6c6b2;--btn:#447ba3;--text:#666;--ink:#1a1a1a;
+--body:"GT Walsheim Trial","Hanken Grotesk","DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+--label:"Pitch Sans","Space Mono",ui-monospace,"Courier New",monospace}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.5 var(--body);color:var(--text);background:#fff;padding-bottom:0}
+body.has-bar{padding-bottom:84px}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+button,input,select{font:inherit}
+button{cursor:pointer;background:none;border:0;color:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--p2);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+.tbc{display:inline-block;background:#fff1a8;color:#5c4a00;font:700 10px/1 var(--body);letter-spacing:.04em;text-transform:uppercase;padding:4px 6px;margin-left:6px;vertical-align:middle;white-space:nowrap}
+.mockbar{background:#fff1a8;color:#3d3200;font-size:13px;text-align:center;padding:7px 12px}
+.mockbar button{text-decoration:underline;margin-left:8px;font-size:13px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;text-transform:uppercase;letter-spacing:.075em;padding:10px 22px;min-height:42px;white-space:nowrap}
+.btn-blue{background:var(--p1);border-color:var(--p1);color:var(--s1)}
+.btn-sand{background:var(--s3);border-color:var(--s3);color:#2f4a9e}
+.btn-line{border-color:var(--btn);color:var(--btn);letter-spacing:0;width:100%}
+.btn-line:hover{background:var(--btn);color:#fff}
+.btn-block{width:100%}
+.link{color:var(--p1);text-decoration:underline;font-size:14px}
+
+/* header */
+header{background:#fff}
+.head{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;padding:12px 16px;max-width:1240px;margin:0 auto}
+.logo img{width:200px}
+.actions{display:flex;gap:8px;order:3;width:100%}
+.actions .btn{height:40px;min-height:0;padding:0 16px;font-size:14px}
+.burger{margin-left:auto;width:28px;display:grid;gap:6px}
+.burger span{height:2px;background:var(--p1);display:block}
+.num{display:none}
+@media(min-width:800px){.logo img{width:230px}.actions{order:0;width:auto;margin:0 auto}.burger{margin-left:0}.num{display:inline}.actions .btn{font-size:17px}}
+
+/* hero */
+.hero p.lead{display:none}.hero{background:linear-gradient(rgba(0,0,0,.8),rgba(0,0,0,.8)),url("https://peddlers30a.com/shop/wp-content/uploads/2026/10/hero-bg.jpg") center/cover;text-align:center;padding:18px 16px}
+.eyebrow{color:var(--s3);text-transform:uppercase;letter-spacing:.2em;font-size:12px}
+.hero h1{color:var(--s3);font-weight:500;font-size:36px;line-height:1.15;letter-spacing:-.02em}
+.hero p.lead{color:var(--s1);max-width:520px;margin:10px auto 0;font-size:15px}
+@media(min-width:800px){.hero{padding:56px 16px}.hero h1{font-size:48px}.hero p.lead{display:block}.hero p.lead{font-size:20px}}
+
+.title{text-align:center;padding-top:14px}
+.title h2{color:var(--p3);font-weight:500;font-size:20px;line-height:1.35}
+@media(min-width:800px){.title h2{font-size:39px}}
+
+/* dates box */
+.datebox{max-width:760px;margin:12px auto 0;display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--p1);background:#fff}
+.dfield{text-align:left;padding:9px 12px;line-height:1.35;min-width:0}
+.dfield+.dfield{border-left:1px solid #d5dbef}
+.dfield small{display:block;text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+.dfield b{display:block;color:var(--p3);font-weight:500;font-size:17px}
+.dfield b.unset{color:#8a8a8a;font-weight:400}
+.datebox .btn{grid-column:1/-1;border-radius:0;min-height:44px;width:100%}
+.dsum{max-width:760px;margin:6px auto 0;text-align:center;font-size:13px}
+@media(min-width:700px){.datebox{grid-template-columns:1fr 1fr 200px}.datebox .btn{grid-column:auto;height:100%}.dfield{padding:12px 18px}.dfield b{font-size:20px}}
+
+.chips{position:sticky;top:0;z-index:5;background:#fff;padding:12px 0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips button{flex:none;border:1px solid var(--p1);color:var(--p1);text-transform:uppercase;font-size:13px;padding:11px 16px}
+.chips button[aria-pressed=true]{background:var(--p1);color:var(--s1)}
+@media(min-width:900px){.chips{justify-content:center}}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 12px;padding:6px 0 36px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}}
+.card{display:flex;flex-direction:column}
+.media{background:#f7f7f7;border:1px solid #eee;aspect-ratio:1;padding:10px;display:grid;place-items:center;width:100%}
+.media img{width:100%;height:100%;object-fit:contain}
+.card h3{color:var(--p3);font-weight:500;font-size:16px;line-height:1.35;margin-top:10px}
+.card .fit{font-size:12.5px;line-height:1.4;margin-top:2px}
+.card .price{color:var(--p1);font-size:16px;margin:6px 0 10px}
+.card .foot{margin-top:auto}
+.card .btn{min-height:42px;padding:8px;font-size:14px}
+.added{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--p1);background:#eef1fb;min-height:42px;color:var(--p3)}
+.added button{width:44px;height:40px;font-size:20px;color:var(--p1)}
+.added span{font-size:14px}
+@media(min-width:1000px){.card h3{font-size:19px}.card .fit{font-size:14px}}
+.note{grid-column:1/-1;background:#f7f4f0;padding:12px 14px;font-size:14px;color:var(--ink)}
+
+/* steps + notes */
+.steps{border-top:1px solid #e5e5e5;padding:34px 16px;text-align:center}
+.steps h2{color:var(--p3);font-weight:500;font-size:26px;margin-bottom:20px}
+.steps ol{list-style:none;display:grid;gap:18px;max-width:960px;margin:0 auto}
+.steps li b{display:block;color:var(--p1);font-weight:500;font-size:18px}
+.steps li i{display:inline-grid;place-items:center;width:34px;height:34px;background:var(--p3);color:#fff;font-style:normal;margin-bottom:8px}
+.quick{max-width:760px;margin:28px auto 0;text-align:left;background:var(--s1);padding:18px 20px}
+.quick h3{color:var(--p3);font-weight:500;margin-bottom:6px}
+.quick li{margin-left:18px;font-size:15px;margin-top:4px}
+@media(min-width:800px){.steps ol{grid-template-columns:repeat(3,1fr)}}
+
+.cta{background:var(--p1);text-align:center;color:#fff;padding:40px 16px}
+.cta h2{font-size:27px;margin-bottom:6px}
+.cta p{max-width:440px;margin:0 auto 20px;font-size:14px}
+.cta .btn{margin:4px}
+.cta .call{border-color:rgba(255,255,255,.6);color:#fff;font-size:13px}
+
+footer{background:var(--s1);padding:36px 16px 20px;font-size:14px}
+.fgrid{max-width:1240px;margin:0 auto;display:grid;gap:28px}
+@media(min-width:800px){.fgrid{grid-template-columns:2fr 1fr 1fr}}
+.tag{color:var(--p1);font:italic 700 12px var(--label);letter-spacing:.2em;text-transform:uppercase;margin:6px 0 12px}
+footer .ft{color:var(--p3);font:italic 700 21px var(--label);text-transform:uppercase;margin-bottom:10px}
+footer ul{list-style:none;display:grid;gap:8px}
+.copy{max-width:1240px;margin:26px auto 0;border-top:1px solid #d8d8d8;padding-top:14px;font-size:12px}
+
+/* floating booking bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:#fff;border-top:3px solid var(--p1);box-shadow:0 -4px 16px rgba(0,0,0,.12);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar b{display:block;color:var(--p3);font-weight:500}
+.bar small{font-size:13px}
+@media(min-width:800px){.bar{left:auto;right:24px;bottom:20px;border:2px solid var(--p1);min-width:430px}}
+
+/* overlays */
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-height:94vh;max-height:94dvh;display:flex;flex-direction:column}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #e5e5e5}
+.sheet-h h2{color:var(--p3);font-weight:500;font-size:20px;line-height:1.3}
+.x{font-size:28px;line-height:1;width:40px;height:40px;flex:none}
+.sheet-b{overflow-y:auto;padding:16px;flex:1}
+.sheet-f{padding:12px 16px;border-top:1px solid #e5e5e5}
+@media(min-width:700px){.veil{align-items:center}.sheet{max-width:480px;max-height:90vh}.veil.side{justify-content:flex-end;align-items:stretch}.veil.side .sheet{max-width:440px;max-height:none}.veil.wide .sheet{max-width:560px}}
+.veil.side .sheet{height:100%;max-height:100%}
+
+.toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.toggle button{border:1px solid #ccc;padding:10px;text-align:left;line-height:1.35}
+.toggle button b{display:block;color:var(--ink);font-weight:500}
+.toggle button small{font-size:12px}
+.toggle button[aria-pressed=true]{border:2px solid var(--p1);background:#eef1fb}
+.month{display:flex;align-items:center;justify-content:space-between;margin:14px 0 6px;color:var(--p3);font-weight:500;font-size:18px}
+.month button{width:44px;height:40px;border:1px solid #ccc;color:var(--p1)}
+.month button:disabled{opacity:.3}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}
+.cal span{font-size:12px;padding:4px 0}
+.cal button{height:44px;color:var(--ink)}
+.cal button:disabled{color:#c4c4c4;cursor:default}
+.cal button.in{background:#e3e8f8}
+.cal button.end{background:var(--p1);color:#fff}
+
+.pimg{background:#f7f7f7;height:210px;padding:10px}
+.pimg img{width:100%;height:100%;object-fit:contain}
+.pprice{color:var(--p1);font-size:24px;margin-top:6px}
+.opt{display:flex;gap:12px;align-items:center;border:1px solid #ddd;padding:10px 12px;margin-top:8px;color:var(--ink);cursor:pointer}
+.opt input{width:20px;height:20px;accent-color:var(--p1);flex:none}
+.opt img{width:52px;height:44px;object-fit:contain;flex:none}
+.opt .addon{margin-left:6px}.opt>span{flex:1;min-width:0;line-height:1.35;font-size:15px}.opt .tbc{display:inline-block;white-space:normal;margin-left:0;color:#5c4a00;font-size:10px}
+.opt>span>small{display:block;color:var(--text);font-size:12.5px}
+.sub{color:var(--p3);font-weight:500;margin-top:18px}
+.inc{margin-top:14px;font-size:14px}
+
+.dline{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f7f4f0;padding:10px 12px;color:var(--ink);font-size:14px;margin-bottom:10px}
+.item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
+.item img{width:64px;height:58px;object-fit:contain;background:#f7f7f7}
+.item .mid{flex:1;min-width:0;line-height:1.35}
+.item .mid b{display:block;color:var(--ink);font-weight:500;font-size:15px}
+.item .mid small{display:block;font-size:13px}
+.item .amt{text-align:right;color:var(--ink)}
+.qty{display:inline-flex;align-items:center;border:1px solid #ccc;margin-top:6px}
+.qty button{width:34px;height:30px;color:var(--p1)}
+.qty span{min-width:26px;text-align:center;font-size:14px}
+.merch{background:var(--s1);padding:12px;margin:14px 0}
+.merch h3{color:var(--p3);font-weight:500;font-size:16px}
+.merch p{font-size:12.5px}
+.mrow{display:flex;gap:10px;background:#fff;padding:8px;margin-top:8px;color:var(--ink)}
+.mrow>img{width:84px;height:96px;object-fit:cover;flex:none}
+.mrow>div{flex:1;min-width:0;line-height:1.35;font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.sw button{width:28px;height:28px;border-radius:50%;border:1px solid #999;box-shadow:inset 0 0 0 3px #fff}
+.sw button[aria-pressed=true]{border:2px solid var(--p1);outline:1px solid var(--p1)}
+.cname{display:block;font-size:12px;margin-top:3px;color:var(--text)}
+.msize{width:100%;padding:7px;margin-top:6px;border:1px solid #ccc;background:#fff;font-size:14px}
+.mrow .add{margin-top:8px;border:1px solid var(--btn);color:var(--btn);padding:6px 18px;text-transform:uppercase;font-size:13px}
+.card .sw,.card .cname{margin-bottom:0}
+.card .msize{margin:0 0 8px}
+.card .opts{margin-bottom:10px}
+.item .mid small{margin-top:4px}.addon{display:inline-block;background:var(--p3);color:#fff;font-size:10px;line-height:1;letter-spacing:.08em;text-transform:uppercase;padding:4px 6px;vertical-align:middle}
+.media{position:relative}
+.media .addon{position:absolute;left:8px;top:8px}
+.fitrow{display:flex;gap:10px;align-items:center;background:#fff;padding:8px;margin-top:6px;color:var(--ink)}
+.fitrow img{width:52px;height:44px;object-fit:contain;flex:none}
+.fitrow>span{flex:1;min-width:0;font-size:14px;line-height:1.35}
+.fitrow button{flex:none;border:1px solid var(--btn);color:var(--btn);padding:6px 14px;text-transform:uppercase;font-size:13px}
+.fitfor{font-size:13px;color:var(--ink);margin-top:12px}
+.fitfor b{font-weight:500}
+.sugg{border:1px solid var(--p1);border-top:0}
+.sugg p{font-size:11.5px;background:#fff8d1;color:#5c4a00;padding:5px 10px}
+.sugg button{display:block;width:100%;text-align:left;padding:10px;border-top:1px solid #eee;color:var(--ink);font-size:14px}
+.sugg button:hover{background:#eef1fb}
+.wallets{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.wallets button{height:46px;border:1px solid #000;font-size:17px;font-weight:500}
+.wallets .ap{background:#000;color:#fff}
+.wallets .gp{color:#000}
+.or{text-align:center;font-size:13px;margin:10px 0 0}
+.cardf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cardf span{border:1px dashed #999;background:#f6f6f6;padding:11px;font-size:14px}
+.cardf span:first-child{grid-column:1/-1}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;background:#f7f4f0;padding:12px;font-size:14px;color:var(--ink)}
+.kv dt{color:var(--text)}
+.kv dd{min-width:0;overflow-wrap:anywhere}
+.legal{border:1px solid #bbb;padding:12px;height:38vh;min-height:170px;overflow-y:auto;font-size:13.5px;line-height:1.6;color:var(--ink);margin-top:8px}
+.legal p{margin-bottom:10px}
+.legal mark{background:#fff8d1}
+.legal .tbc{white-space:normal;line-height:1.3}
+.tot{margin-top:6px;color:var(--ink)}
+.tot div{display:flex;justify-content:space-between;gap:10px;padding:3px 0;font-size:14px}
+.tot div.big{border-top:1px solid #ddd;margin-top:6px;padding-top:10px;font-size:19px;color:var(--p3);font-weight:500}
+.empty{text-align:center;padding:30px 10px}
+
+label.f{display:block;color:var(--ink);font-size:14px;margin-top:12px}
+label.f input{display:block;width:100%;border:1px solid #bbb;padding:12px;margin-top:4px;font-size:16px}
+label.f input[aria-invalid=true]{border-color:#c02424;background:#fff5f5}
+.err{color:#c02424;font-size:14px;margin-top:8px}
+.paybox{border:1px dashed #999;background:#f6f6f6;padding:18px;text-align:center;margin-top:8px;font-size:14px}
+.done{text-align:center;padding:14px 4px}
+.done .tick{width:60px;height:60px;border-radius:50%;background:var(--p1);color:#fff;display:grid;place-items:center;font-size:30px;margin:0 auto 12px}
+.toast{position:fixed;left:50%;bottom:150px;transform:translateX(-50%);background:var(--p3);color:#fff;padding:10px 16px;z-index:40;font-size:14px;white-space:nowrap}
+[hidden]{display:none!important}
+.price .wk{display:block;font-size:12.5px;color:var(--p3)}
+table.rates{width:100%;border-collapse:collapse;font-size:14px}
+.rates th,.rates td{border-bottom:1px solid #e3e3e3;padding:6px 8px;text-align:left;font-weight:400}
+.rates td{text-align:right}.rates tr.on{background:var(--s1);font-weight:600}.rates tr.on th{font-weight:600}
+.pbox{border:1px solid var(--p1);padding:12px 14px;margin-top:14px;font-size:14px;line-height:1.6;text-align:left}
+.pbox b{display:block;font-size:15px}
+.stick{position:sticky;top:0;z-index:5;background:#fff;padding-top:8px}
+.stick .datebox{margin:0 auto;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.stick .datebox .btn{grid-column:auto;width:auto;height:100%;padding:0 10px;font-size:13px}
+.stick .dfield{padding:5px 8px}
+.stick .dfield small{font-size:10px;letter-spacing:.04em;white-space:nowrap}
+.stick .dfield b{font-size:15px;white-space:nowrap}
+.stick .chips{position:static;padding:8px 0}
+@media(min-width:700px){.stick .datebox{grid-template-columns:1fr 1fr 200px}.stick .dfield{padding:8px 18px}.stick .dfield small{font-size:11px}.stick .dfield b{font-size:18px}}
+.pline{max-width:760px;margin:8px auto 14px;text-align:center;font-size:14px;color:var(--ink);background:var(--s1);padding:10px 12px}
+a.map{color:var(--p1);text-decoration:underline;font-weight:500;display:inline-block;padding:3px 0}
+.pday{display:block;font-size:12.5px;color:var(--p3)}
+.sheet-b>.dline.stickd{position:sticky;top:-16px;z-index:3;box-shadow:0 6px 0 #fff,0 -16px 0 #fff}
+label.f textarea{display:block;width:100%;border:1px solid #bbb;padding:12px;margin-top:4px;font:inherit;font-size:16px;resize:vertical}
+
+.crumb{max-width:1240px;margin:0 auto;padding:10px 16px;font-size:13px}
+.crumb a{color:var(--p1);display:inline-block;padding:3px 0}
+.crumb span{color:var(--ink)}
+.mockbar button{padding:2px 0}
+.pgrid{display:grid;gap:18px;padding:12px 0 30px}
+.photo{background:#f7f7f7;border:1px solid #eee;padding:12px;align-self:start}
+.photo img{width:100%;height:300px;object-fit:contain}
+.photo p{font-size:12.5px;text-align:center;margin-top:6px}
+.info h1{color:var(--p3);font-weight:500;font-size:30px;line-height:1.2;margin:2px 0 8px}
+.label{font:italic 700 12px var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--p1)}
+.spec{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid #ddd;margin-top:14px;text-align:center}
+.spec div{padding:8px 4px}.spec div+div{border-left:1px solid #ddd}
+.spec small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.spec b{color:var(--ink);font-weight:500;font-size:17px}
+.buy{margin-top:16px}
+.buy .btn{min-height:50px}
+.after{font-size:13px;text-align:center;margin-top:8px}
+.text{max-width:760px;margin:0 auto;padding:30px 16px;text-align:center}
+.text h2,.also h2,.faq h2{color:var(--p3);font-weight:500;font-size:26px;line-height:1.3;margin-bottom:10px}
+.text p{margin-top:10px}
+.also{max-width:1240px;margin:0 auto;padding:30px 16px 0;border-top:1px solid #e5e5e5}
+.also h2{text-align:center}
+.also .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card h3 button{text-align:left;color:inherit}
+.faq{max-width:760px;margin:0 auto;padding:10px 16px 34px}
+.faq h2{text-align:center}
+.faq details{border-bottom:1px solid #ddd;padding:12px 0}
+.faq summary{color:var(--ink);cursor:pointer}
+.faq details p{margin-top:8px;font-size:15px}
+.band{text-align:center;color:var(--p3);font-size:22px;padding:6px 16px 0}
+@media(min-width:800px){.pgrid{grid-template-columns:1.1fr 1fr;gap:40px;padding-top:22px}.photo{position:sticky;top:88px}.photo img{height:460px}.info h1{font-size:42px}.also .grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:0 auto}}
+.mockbar{position:fixed;top:0;left:0;right:0;z-index:50}
+body{padding-top:var(--mb,34px)}
+.stick{top:var(--mb,34px)}
+.veil{top:var(--mb,34px)}
+.veil .sheet{max-height:calc(100% - 6px)}
+.veil.side .sheet{max-height:100%}
+@media(min-width:800px){.photo{top:calc(var(--mb,34px) + 88px)}}
+</style>
+</head>
+<body>
+
+<div class="mockbar">Mock-up for discussion. Not the live site, nothing is booked or charged. <span class="tbc" style="outline:1px solid #b39200">Yellow tag</span> = to be confirmed.<button onclick="go(CAT)">Category page</button><button onclick="go(PROD)">Product page</button><button onclick="reset()">Start over</button></div>
+
+<header>
+  <div class="head">
+    <a class="logo" href="#" onclick="return false"><img src="https://peddlers30a.com/shop/wp-content/themes/peddlers30a/assets/img/logo-peddlers-30a.png" alt="Peddlers 30A"></a>
+    <div class="actions">
+      <a class="btn btn-blue" href="tel:+18502130040" aria-label="Call (850) 213-0040">&#9742;<span class="num">(850) 213-0040</span></a>
+      <button class="btn btn-sand" onclick="openDates()">Reserve now</button>
+    </div>
+    <button class="burger" aria-label="Menu (not part of this mock-up)"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<nav class="crumb" id="crumb" aria-label="Breadcrumb"></nav>
+
+<section class="hero" id="cathero">
+  <p class="eyebrow">Bike rentals on 30A</p>
+  <h1 id="cath1">Adult Bikes</h1>
+  <p class="lead">Whether you're planning a sunrise ride through Rosemary Beach or a sunset ride to Alys Beach, we have a bike for it.</p>
+</section>
+
+<main class="wrap" id="shop">
+  <div class="title" id="cattitle"><h2>Largest Bike Rental</h2></div>
+  <div class="stick" id="stick"><div class="datebox" id="datebox"></div>
+  <nav class="chips" id="chips" aria-label="Product groups"></nav></div>
+  <p class="dsum" id="dsum"></p>
+  <div id="pg-cat">
+    <p class="pline" id="pline"><b>Pickup location:</b> Peddlers Pavilion, 10343 E County Hwy 30A, FL 32461 <span class="tbc">town name</span><br><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Peddlers+30A+bicycle+rental" target="_blank" rel="noopener">Open in Google Maps</a></p>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="pg-prod" hidden></div>
+</main>
+
+<div id="catmore">
+  <section class="text" style="border-top:1px solid #e5e5e5">
+    <p class="label">The 30A way</p>
+    <h2>Bike Rentals Made Easy on 30A</h2>
+    <p>From family cruiser setups to child trailers and tag-alongs, we equip you with everything needed to ride 30A with ease.</p>
+    <p>Our bikes are tested and tuned every day. When you rent with Peddlers 30A, you get helmet fitting, a quality lock and local route tips to make your trip easy.</p>
+  </section>
+  <section class="cta">
+    <p style="font-size:27px;max-width:none">Your 30A Story Begins Here</p>
+    <button class="btn btn-sand" onclick="openDates()">Reserve online</button>
+    <a class="btn call" href="tel:+18502130040">Contact our team</a>
+  </section>
+  <section class="faq" style="padding-top:30px"><h2>Common Inquiries</h2>
+<details><summary>How much does it cost to rent a bike on 30A?</summary><p>Prices per day start at $30 (Monkey Faction) and $40 for standard beach cruisers. Most kids bikes are $40 and the kids tricycle is $50. 7-speed bikes are $50. The Kazoo Kids Tandem is $60 and the Bike and Burley Combo is $70. Every rental includes a helmet and lock.</p></details>
+<details><summary>Does Peddlers 30A deliver bikes to vacation rentals?</summary><p>Yes. Delivery is free to all 30A communities, from Inlet Beach to Miramar Beach, for bookings of 3 days or more. <span class="tbc">delivery times</span></p></details>
+<details><summary>What’s included with a Peddlers 30A bike rental?</summary><p>Every full rental includes a helmet and a lock at no extra charge. A bike basket is available as a $5 add-on <span class="tbc">per day or per booking</span>. Tax and card fee are added at checkout. <span class="tbc">confirm</span></p></details>
+<details><summary>Do you rent kids bikes on 30A?</summary><p>Yes. Peddlers carries kids bikes in 16″, 20″ and 24″ sizes, plus kids tricycles, the Kazoo Kids Tandem, Baby Seat Bicycle, Burley trailer combo, Wee HOO trail-a-bike and Tug A Bug tag-along. Peddlers is the only shop on 30A carrying Wee HOO and Tug A Bug rentals. <span class="tbc">confirm claim</span></p></details>
+<details><summary>Can I walk in without a reservation?</summary><p>Yes. Walk-ins are welcome during business hours at the Peddlers Pavilion, 10343 E County Hwy 30A, Rosemary Beach, FL 32461 <span class="tbc">town name</span>. You can also book online.</p></details>
+  </section>
+</div>
+
+<div id="prodmore" hidden>
+  <section class="also"><h2>You May Also Like</h2><div class="grid" id="also"></div></section>
+  <section class="text">
+    <p class="label">The 30A way</p>
+    <h2>The Ride 30A Was Made For</h2>
+    <p>The best beach cruiser rental near you is at Peddlers Pavilion in Rosemary Beach, on Scenic Highway 30A. Women’s beach cruisers roll out tuned and ready every morning. The step-through frame makes mounting easy anywhere along 30A, and the comfortable saddle and upright riding position keep you relaxed on a full coastal cruise.</p>
+    <p>Alys Beach is a short, flat ride west on the path. If you’re staying a few days, the rate for 4 to 7 days is $70. Delivery is free to all 30A communities for bookings of 3 days or more.</p>
+  </section>
+  <section class="cta">
+    <p style="font-size:27px;max-width:none">Adventure is around every corner.</p>
+    <button class="btn btn-sand" onclick="toast('Experiences page is not part of this mock-up')">Explore experiences</button>
+  </section>
+</div>
+
+<footer>
+  <div class="fgrid">
+    <div>
+      <div class="logo"><img src="https://peddlers30a.com/shop/wp-content/themes/peddlers30a/assets/img/logo-peddlers-30a.png" alt="Peddlers 30A"></div>
+      <p class="tag">Explore. Rent. Enjoy.</p>
+      <p>Your go-to for bike rentals, beach gear and local experiences along Florida's iconic 30A.</p>
+      <p style="margin-top:12px">10343 E County Hwy 30A,<br>Inlet Beach, FL 32461 <span class="tbc">town name</span><br><a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Peddlers+30A+bicycle+rental" target="_blank" rel="noopener">Open in Google Maps</a><br>(850) 213-0040<br>reservations@peddlers30a.com</p>
+    </div>
+    <div><p class="ft">Quick links</p><ul><li>Home</li><li>Bike Rentals</li><li>About Us</li><li>FAQ</li><li>Contact Us</li></ul></div>
+    <div><p class="ft">Support</p><ul><li>Terms of Service</li><li>Privacy Policy</li><li>Accessibility</li><li>Blog</li></ul></div>
+  </div>
+  <p class="copy">&copy; 2026 Peddlers 30A. All rights reserved.</p>
+</footer>
+
+<div class="bar" id="bar" hidden></div>
+<div class="veil" id="veil" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="stitle"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const UP='https://peddlers30a.com/shop/wp-content/uploads/';
+/* Rates for 1 to 14 days, read from the live shop booking calendar on 01 Dec 2026. */
+const RATE={"womens":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"mens":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"unisex":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"m7":[50,65,80,95,100,100,100,115,130,145,160,175,190,200],"u7":[50,65,80,95,100,100,100,115,130,145,160,175,190,200],"trike":[50,65,80,95,100,100,100,115,130,145,160,175,190,200],"g16":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"b16":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"k20b":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"k20c":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"k24g":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"k24s":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"ktrike":[50,65,80,95,100,100,100,115,130,145,160,175,190,200],"monkey":[30,40,60,60,60,60,60,70,80,90,100,110,120,120],"combo":[70,90,110,130,140,140,140,160,180,200,220,310,330,330],"baby":[50,65,80,95,100,100,100,110,120,130,140,150,160,170],"kazoo":[60,80,100,120,120,120,120,140,160,180,200,220,240,240],"burley":[80,50,60,70,80,80,80,90,100,110,120,130,180,190],"tug":[40,50,60,70,80,80,80,90,100,110,120,130,180,190],"weehoo":[80,50,60,70,80,80,80,90,100,110,120,130,180,190]};
+const BASKET=5, TAX=.07, CARD=.035; /* tax and card fee match the live checkout. Delivery is free. */
+/* id, name, group, image, price list, fit line, can take basket, can take child carrier */
+const R=[
+['womens',"Women's Beach Cruiser",'adult','2022/01/26C.jpg','cruiser',"Riders 5'2\"+ · step-through",1,1],
+['mens',"Men's Beach Cruiser",'adult','2022/01/HM.jpg','cruiser',"Riders 5'6\"+",1,1],
+['unisex','Unisex Beach Cruiser','adult','2019/11/Unisex-Seafoam.jpg','cruiser',"Riders 5'6\"+",1,1],
+['m7',"Men's 7-Speed Bike",'adult','2022/01/7-Speed-Mens-new-site.jpg','spd',"Riders 5'4\"+ · gears",1,1],
+['u7','Unisex 7-Speed Bike','adult','2022/01/7-Speed-Unisex-new-site.jpg','spd',"Riders 5'4\"+ · gears",1,1],
+['trike','Adult Beach Tricycle','adult','2019/11/Adult-Trike-Colors-Vary-new-site.jpg','trike','Three wheels · low step-through',0,0],
+['g16','16" Girls Beach Cruiser','kids','2022/01/16P-new-site.jpg','cruiser',"Ages 4–7 · 3'8\"–4'4\"",1,0],
+['b16','16" Boys Beach Cruiser','kids','2022/01/16-inch-Boys-new-site.jpg','cruiser',"Ages 4–7 · 3'8\"–4'4\"",1,0],
+['k20b','20" Kids Cruiser, Blue','kids','2022/01/20BL-new-site.jpg','cruiser',"Ages 6–9 · 4'0\"–4'8\"",1,0],
+['k20c','20" Kids Cruiser, Coral','kids','2022/01/20C-new-site.jpg','cruiser',"Ages 6–9 · 4'0\"–4'8\"",1,0],
+['k24g','24" Kids Cruiser, Gray','kids','2022/01/24G-new-site.jpg','cruiser',"Ages 8–12 · 4'5\"–5'0\"",1,0],
+['k24s','24" Kids Cruiser, Seafoam','kids','2022/01/24hf-newsite.jpg','cruiser',"Ages 8–12 · 4'6\"–5'2\"",1,0],
+['ktrike','Kids Beach Tricycle','kids','2022/01/Kids-Trike-new-site.jpg','trike','Ages 2–5',0,0],
+['monkey','Monkey Faction Cruiser','kids','2019/11/MonkeyFaction.jpg','monkey','Fat tires, playful ride',0,0],
+['combo','Bike and Burley Combo','along','2019/11/Burley.jpg','combo','Combo: adult cruiser + trailer for up to 2 kids',1,0],
+['baby','Baby Seat Bicycle, Rear Mount','along','2019/11/Babyseat-Bikes.jpg','baby',"Child 1–4 · adult 5'2\"+",1,0],
+['kazoo',"Kazoo Kid's Tandem Bike",'along','2019/11/Kazoo_lg-1.png','kazoo','Adult + child 3–10, riding behind',0,0],
+['burley','Burley Child Trailer','along','2019/11/Burley.jpg','hitch','Up to 2 kids · attaches to a bike',0,0],
+['tug','Tug A Bug Tag-Along','along','2019/11/tug-a-bug-bike-trailer_1.jpg','hitch','Ages 3–9 · child pedals along',0,0],
+['weehoo','Wee HOO Trail-A-Bike','along','2022/01/Weehoo-attachment.jpg','hitch','Ages 3–8 · attaches to a bike',0,0],
+['basket','Bike Basket Add-On','addon','2024/05/Bike-Basket.jpg','basket','Front handlebar basket',0,0]
+];
+const P={};R.forEach(r=>P[r[0]]={id:r[0],n:r[1],g:r[2],img:UP+r[3],l:r[4],fit:r[5],basket:r[6],hitch:r[7]});
+const CARRIERS=['burley','tug','weehoo'];
+const M={
+rope:{n:'Rope Hat',file:'rope-hat',p:40,fit:'One size fits most',colors:[['Baby Blue','baby-blue','#a9cdea'],['Pink','pink','#f2a7bd'],['Yellow','yellow','#f3dc6b'],['Royal Blue','royal-blue','#2b4fb3'],['Khaki','khaki','#b9a878']]},
+tee:{n:'Collegiate Tee',file:'collegiate-tee',p:35,fit:'Pick a colour and size',colors:[['Teal','teal','#1f8f91'],['Navy','navy','#1c2a52'],['White','white','#ffffff'],['Hot Pink','hot-pink','#e8408c']],sizes:['S','M','L','XL']},
+bucket:{n:'Bucket Hat',file:'bucket-hat',p:25,fit:'One size fits most',colors:[['White','white','#ffffff']]}};
+const mimg=(k,i)=>UP+'2026/10/'+M[k].file+'-'+M[k].colors[i][1]+'-1.jpg';
+const isAddon=id=>CARRIERS.includes(id)||id==='basket';
+const badge='<span class="addon">Add-on</span>';
+const CHIPS=[['adult','Adult Bikes',p=>p.g==='adult'||['combo','kazoo','baby'].includes(p.id)],['kids','Kids Bikes',p=>p.g==='kids'||p.id==='kazoo'],['along','Take Your Kids Along',p=>p.g==='along'],['addon','Add-ons',p=>p.g==='addon'||CARRIERS.includes(p.id)],['merch','Merch',null],['all','All',p=>true]];
+const ADULT_ORDER=['womens','unisex','mens','m7','u7','combo','trike','baby','kazoo'];
+const CAT='#/adult-bikes', PROD='#/womens-beach-cruiser';
+
+let S, view=null, pend=null, trigger=null;
+function fresh(){return{chip:'adult',start:null,end:null,mode:'pickup',cart:[],merch:[],pick:{rope:{c:0,s:''},tee:{c:0,s:''},bucket:{c:0,s:''}},co:{name:'',tel:'',email:'',addr:'',notes:'',agree:false},err:[]}}
+S=fresh();
+
+const $=id=>document.getElementById(id);
+const money=n=>'$'+n.toFixed(2).replace(/\.00$/,'');
+const tag=t=>`<span class="tbc">${t}</span>`;
+const days=()=>S.start&&S.end?Math.round((S.end-S.start)/864e5)+1:0;
+const dstr=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+const dword=d=>d+(d===1?' day':' days');
+const CHECK={burley:[1,13,14],weehoo:[1,13,14],tug:[13,14],combo:[12,13,14]};
+const odd=(id,d)=>(CHECK[id]||[]).includes(d||1)?' '+tag('check this price'):'';
+function price(id,d){d=d||1;return id==='basket'?BASKET:RATE[id][d-1]}
+const weekText=id=>{const r=RATE[id];return r[3]===r[6]?`4–7 days ${money(r[3])}`:`7 days ${money(r[6])}`};
+function rateTable(id,d){
+  const r=RATE[id],rows=[];
+  for(let i=0;i<7;){let j=i;while(j<6&&r[j+1]===r[i])j++;rows.push([i+1,j+1,money(r[i])]);i=j+1}
+  const step=r[7]-r[6];
+  if(r.slice(7).every((v,k)=>v-r[6+k]===step))rows.push([8,14,`+${money(step)} a day · 14 days ${money(r[13])}`]);
+  else for(let i=7;i<14;i++)rows.push([i+1,i+1,money(r[i])]);
+  return `<p class="sub">Rates</p><table class="rates">${rows.map(([x,y,v])=>`<tr class="${d>=x&&d<=y?'on':''}"><th>${x===y?dword(x):`${x}–${y} days`}${x===y?odd(id,x):''}</th><td>${v}</td></tr>`).join('')}</table><p style="font-size:12.5px;margin-top:6px">Price per item. Online booking is up to 14 days.</p>`;
+}
+const lineUnit=(c,d)=>price(c.id,d)+(c.basket?BASKET:0)+(c.carrier?price(c.carrier,d):0);
+function totals(){const d=days()||1;const bikes=S.cart.reduce((t,c)=>t+lineUnit(c,d)*c.q,0);const gear=S.merch.reduce((t,m)=>t+M[m.id].p*m.q,0);
+const tax=(bikes+gear)*TAX;const fee=(bikes+gear)*CARD;
+const r=x=>Math.round(x*100)/100;return{bikes,gear,tax:r(tax),fee:r(fee),total:r(bikes+gear+r(tax)+r(fee))}}
+const delivering=()=>S.mode==='delivery'&&S.cart.length>0;
+const MINDEL=3; /* delivery is free, but needs a booking of 3 days or more */
+const tooShort=d=>d>0&&d<MINDEL;
+function fixMode(){if(S.mode==='delivery'&&tooShort(days())){S.mode='pickup';return true}return false}
+const perDay=(amt,d)=>d>1?`${Number.isInteger(amt*100/d)?'':'about '}${money(amt/d)}/day`:'';
+const withDay=(amt,d)=>d>1?`${money(amt)} for ${d} days · ${perDay(amt,d)}`:`${money(amt)}/day`;
+const MAPLINK='<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Peddlers+30A+bicycle+rental" target="_blank" rel="noopener">Open in Google Maps</a>';
+const count=()=>S.cart.reduce((t,c)=>t+c.q,0)+S.merch.reduce((t,m)=>t+m.q,0);
+
+/* ---------- page ---------- */
+function renderPage(){
+  const d=days();
+  const field=(l,v)=>`<button class="dfield" onclick="openDates()"><small>${l}</small><b class="${v?'':'unset'}">${v?dstr(v):'Pick a date'}</b></button>`;
+  $('datebox').innerHTML=field(S.mode==='delivery'?'Delivery date':'Pickup date',d?S.start:null)+field('Return date',d?S.end:null)+`<button class="btn btn-blue" onclick="openDates()" aria-label="${d?'Change dates':'Pick dates'}">${d?'Change':'Pick'}</button>`;
+  $('dsum').textContent=d?`${dword(d)} · ${S.mode==='delivery'?'Free delivery':'Pickup at the Pavilion'}`:'Pick your dates once. Delivery is free for 3 days or more.';
+  $('chips').innerHTML=CHIPS.map(([k,n,f])=>`<button aria-pressed="${S.chip===k}" onclick="setChip('${k}')">${n} (${f?Object.values(P).filter(f).length:Object.keys(M).length})</button>`).join('');
+  if(S.chip==='merch'){
+    $('grid').innerHTML=`<p class="note">Peddlers gear is handed over with your bikes. ${tag('confirm handover')}</p>`+Object.entries(M).map(([k,m])=>{
+      return `<article class="card" data-m="${k}"><div class="media"><img class="mimg" src="${mimg(k,S.pick[k].c)}" alt="Peddlers ${m.n}"></div><h3>Peddlers ${m.n}</h3><p class="fit">${m.fit}</p><p class="price">${money(m.p)}</p><div class="foot"><div class="opts">${swatches(k)}</div>${sizeSel(k,'g')}<button class="btn btn-line" onclick="addMerch('${k}','g')">Add</button></div></article>`}).join('');
+  } else {
+    const f=CHIPS.find(c=>c[0]===S.chip)[2];
+    const list=Object.values(P).filter(f);if(S.chip==='adult')list.sort((a,b)=>ADULT_ORDER.indexOf(a.id)-ADULT_ORDER.indexOf(b.id));
+    $('grid').innerHTML=list.map(card).join('');
+  }
+  renderProduct();
+  const n=count();
+  $('bar').hidden=!n; document.body.classList.toggle('has-bar',!!n);
+  if(n)$('bar').innerHTML=`<div><b>${n} item${n>1?'s':''} · ${money(totals().total)}</b><small>${S.cart.length?(d?`${dstr(S.start)} to ${dstr(S.end)}`:'Dates not picked yet'):'Peddlers gear'}</small></div><button class="btn btn-sand" onclick="openCart()">My booking</button>`;
+}
+function card(p){const d=days();
+      const plain=S.cart.find(c=>c.id===p.id&&!c.basket&&!c.carrier);
+      const total=S.cart.filter(c=>c.id===p.id).reduce((t,c)=>t+c.q,0);
+      return `<article class="card"><button class="media" onclick="openProduct('${p.id}')" aria-label="Details: ${p.n.replace(/"/g,'&quot;')}"><img src="${p.img}" alt="" loading="lazy">${isAddon(p.id)?badge:''}</button><h3><button onclick="openProduct('${p.id}')">${p.n}</button></h3><p class="fit">${p.fit}</p>
+      <p class="price">${p.id==='basket'?`${money(BASKET)} per booking`:d?`${dword(d)}: <b>${money(price(p.id,d))}</b>${d>1?`<small class="pday">${perDay(price(p.id,d),d)}</small>`:''}`:`From ${money(price(p.id,1))}/day<small class="wk">${weekText(p.id)}</small>`}${p.id==='basket'?'':odd(p.id,d)}</p>
+      <div class="foot">${plain?`<div class="added"><button onclick="qtyCard('${p.id}',-1)" aria-label="Remove one">&minus;</button><span>${total} added</span><button onclick="qtyCard('${p.id}',1)" aria-label="Add one">+</button></div>`:`<button class="btn btn-line" onclick="quickAdd('${p.id}')">${total?'Add another':'Add'}</button>`}</div></article>`}
+function setChip(k){S.chip=k;$('cath1').textContent=k==='all'?'Bike Rentals':CHIPS.find(c=>c[0]===k)[1];document.querySelector('#cathero .lead').hidden=k!=='adult';$('catmore').hidden=k!=='adult';renderPage();crumbs()}
+
+/* ---------- cart actions ---------- */
+function addLine(id,basket,carrier){const f=S.cart.find(c=>c.id===id&&c.basket===basket&&c.carrier===carrier);if(f)f.q++;else S.cart.push({id,basket,carrier,q:1})}
+function quickAdd(id){if(!days()){pend=()=>{addLine(id,false,'');toast('Added to your booking')};openDates();return}addLine(id,false,'');renderPage()}
+function qtyCard(id,n){const c=S.cart.find(c=>c.id===id&&!c.basket&&!c.carrier);c.q+=n;if(c.q<1)S.cart.splice(S.cart.indexOf(c),1);renderPage()}
+function qty(list,i,n){const a=S[list];a[i].q+=n;if(a[i].q<1)a.splice(i,1);renderPage();openCart()}
+function swatches(k){const m=M[k],c=S.pick[k].c;return `<div class="sw" role="group" aria-label="${m.n} colour">${m.colors.map((x,i)=>`<button style="background:${x[2]}" aria-label="${x[0]}" title="${x[0]}" aria-pressed="${i===c}" onclick="pickColor('${k}',${i})"></button>`).join('')}</div><span class="cname">Colour: ${m.colors[c][0]}</span>`}
+function sizeSel(k,where){const m=M[k];if(!m.sizes)return'';return `<select class="msize" id="size-${where}-${k}" aria-label="${m.n} size" onchange="pickSize('${k}',this.value)"><option value="">Choose size</option>${m.sizes.map(s=>`<option ${S.pick[k].s===s?'selected':''}>${s}</option>`).join('')}</select><p style="margin:0 0 6px">${tag('sizes to confirm').replace('class="tbc"','class="tbc" style="margin-left:0"')}</p>`}
+function pickColor(k,i){S.pick[k].c=i;document.querySelectorAll(`[data-m="${k}"]`).forEach(box=>{box.querySelector('.mimg').src=mimg(k,i);box.querySelector('.cname').textContent='Colour: '+M[k].colors[i][0];box.querySelectorAll('.sw button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))})}
+function pickSize(k,v){S.pick[k].s=v;document.querySelectorAll(`[data-m="${k}"] .msize`).forEach(e=>e.value=v)}
+function addMerch(id,where){const m=M[id],size=m.sizes?S.pick[id].s:'';if(m.sizes&&!size){toast('Choose a tee size first');$('size-'+where+'-'+id).focus();return}
+  const color=S.pick[id].c;const f=S.merch.find(x=>x.id===id&&x.size===size&&x.color===color);if(f)f.q++;else S.merch.push({id,size,color,q:1});renderPage();if(where==='c')openCart();toast('Added to your booking')}
+const merchName=x=>[M[x.id].n,M[x.id].colors.length>1?M[x.id].colors[x.color][0]:'',x.size].filter(Boolean).join(' · ');
+/* add-ons attached to a bike already in the booking. One bike of the line gets the add-on. */
+function changeLine(i,basket,carrier){const c=S.cart[i];const f=S.cart.find(x=>x!==c&&x.id===c.id&&x.basket===basket&&x.carrier===carrier);
+  if(c.q>1){c.q--;if(f)f.q++;else S.cart.splice(i+1,0,{id:c.id,basket,carrier,q:1})}else if(f){f.q++;S.cart.splice(i,1)}else{c.basket=basket;c.carrier=carrier}renderPage();openCart()}
+function attach(i,k){const c=S.cart[i];changeLine(i,k==='basket'?true:c.basket,k==='basket'?c.carrier:k);toast('Add-on added')}
+function detach(i,k){const c=S.cart[i],a=S.cart,d=c.basket&&k==='basket'?[false,c.carrier]:[c.basket,''];const f=a.find(x=>x!==c&&x.id===c.id&&x.basket===d[0]&&x.carrier===d[1]);if(f){f.q+=c.q;a.splice(i,1)}else{c.basket=d[0];c.carrier=d[1]}renderPage();openCart()}
+function setMode(m){if(m==='delivery'&&view!=='dates'&&tooShort(days())){toast('Delivery needs 3 days or more');return}S.mode=m;renderPage();if(view==='dates')drawDates();else if(view==='cart')openCart();else if(view==='checkout')drawCheckout()}
+
+/* ---------- overlay shell ---------- */
+function show(name,cls,title,body,foot){
+  if($('veil').hidden)trigger=document.activeElement;
+  const same=view===name, y=same&&document.querySelector('.sheet-b')?document.querySelector('.sheet-b').scrollTop:0;
+  if(!same)$('toast').hidden=true;
+  view=name;$('veil').className='veil '+cls;$('veil').hidden=false;document.body.classList.add('locked');
+  $('sheet').innerHTML=`<div class="sheet-h"><h2 id="stitle">${title}</h2><button class="x" onclick="closeSheet()" aria-label="Close">&times;</button></div><div class="sheet-b">${body}</div>${foot?`<div class="sheet-f">${foot}</div>`:''}`;
+  document.querySelector('.sheet-b').scrollTop=y;
+  if(!same)document.querySelector('.x').focus();
+}
+function closeSheet(){if(view==='agreement'){backToCheckout();return}const back=view==='dates'&&days()?after:null;const was=view;$('veil').hidden=true;view=null;pend=after=null;if(was==='dates'){fixMode();renderPage()}document.body.classList.remove('locked');if(trigger&&trigger.isConnected)trigger.focus();if(back)back()}
+$('veil').addEventListener('click',e=>{if(e.target===$('veil'))closeSheet()});
+document.addEventListener('keydown',e=>{if(view&&e.key==='Escape')closeSheet();
+  if(view&&e.key==='Tab'){const f=[...$('sheet').querySelectorAll('button:not(:disabled),input,select,textarea,a,[tabindex="0"]')];if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+
+/* ---------- 2. calendar ---------- */
+const TODAY=new Date();TODAY.setHours(0,0,0,0);
+let cal={y:TODAY.getFullYear(),m:TODAY.getMonth(),a:null,b:null}, after=null;
+function openDates(back){after=back||null;cal.a=S.start;cal.b=S.end;const s=S.start||new Date(TODAY.getTime()+864e5);cal.y=s.getFullYear();cal.m=s.getMonth();drawDates()}
+function drawDates(){
+  const first=new Date(cal.y,cal.m,1),n=new Date(cal.y,cal.m+1,0).getDate();let cells=['Su','Mo','Tu','We','Th','Fr','Sa'].map(x=>`<span>${x}</span>`).join('')+'<span></span>'.repeat(first.getDay());
+  for(let i=1;i<=n;i++){const t=new Date(cal.y,cal.m,i),v=t.getTime();const isEnd=(cal.a&&v===cal.a.getTime())||(cal.b&&v===cal.b.getTime());const inr=cal.a&&cal.b&&t>cal.a&&t<cal.b;
+    cells+=`<button data-d="${cal.y}-${cal.m}-${i}" class="${isEnd?'end':inr?'in':''}" ${t<TODAY?'disabled':''} aria-pressed="${!!isEnd}" onclick="pickDay(${cal.y},${cal.m},${i})">${i}</button>`}
+  const d=cal.a&&cal.b?Math.round((cal.b-cal.a)/864e5)+1:0;
+  const short=S.mode==='delivery'&&tooShort(d), ok=cal.b&&!short;
+  const hint=!cal.a?'Tap your first day':!cal.b?'Now tap your last day. Same day = 1 day, 14 days at most.':`${dstr(cal.a)} to ${dstr(cal.b)} · ${dword(d)}`;
+  const mode=(k,t,s)=>`<button aria-pressed="${S.mode===k}" onclick="setMode('${k}')"><b>${t}</b><small>${s}</small></button>`;
+  show('dates','','Pick your dates',`<div class="toggle">${mode('pickup','Pickup','At the Peddlers Pavilion, free')}${mode('delivery','Delivery','Free to your 30A address, 3 days or more')}</div>
+  <div class="month"><button onclick="moveMonth(-1)" aria-label="Previous month" ${cal.y===TODAY.getFullYear()&&cal.m===TODAY.getMonth()?'disabled':''}>&lsaquo;</button>${first.toLocaleDateString('en-US',{month:'long',year:'numeric'})}<button onclick="moveMonth(1)" aria-label="Next month">&rsaquo;</button></div><div class="cal">${cells}</div>`,
+  `<p style="font-size:14px;margin-bottom:8px;color:var(--ink)" aria-live="polite">${hint} ${d?tag('first and last day both count: confirm'):''}</p>${short?'<p id="short" role="alert" style="font-size:14px;margin-bottom:8px;color:#c02424">Delivery needs 3 days or more. Add days or choose Pickup.</p>':''}<button class="btn btn-blue btn-block" id="savedates" ${ok?'':'disabled style="opacity:.45"'} onclick="saveDates()">${cal.b?'Show prices':'Select dates'}</button>`);
+}
+function moveMonth(n){const d=new Date(cal.y,cal.m+n,1);cal.y=d.getFullYear();cal.m=d.getMonth();drawDates()}
+function pickDay(y,m,d){const t=new Date(y,m,d);if(!cal.a||cal.b||t<cal.a||Math.round((t-cal.a)/864e5)>13){cal.a=t;cal.b=null}else cal.b=t;drawDates();const el=document.querySelector(`[data-d="${y}-${m}-${d}"]`);if(el)el.focus()}
+function saveDates(){S.start=cal.a;S.end=cal.b;const p=pend,back=after;pend=after=null;closeSheet();if(p)p();renderPage();if(back)back()}
+
+/* ---------- 3. product page ---------- */
+let sel={id:'womens',basket:false,carrier:''};
+function openProduct(id){if(id==='womens'){go(PROD);return}toast("Mock-up: only Women's Beach Cruiser has a page")}
+function renderProduct(){
+  const p=P.womens,d=days(),n=d||1,unit=lineUnit(sel,n);
+  const opt=(type,val,checked,img,title,sub,amt)=>`<label class="opt"><input type="${type}" name="${type==='radio'?'carrier':val}" data-v="${val}" ${checked?'checked':''} onchange="choose('${val}',this.checked)">${img?`<img src="${img}" alt="">`:''}<span>${title}${sub?`<small>${sub}</small>`:''}</span><span style="flex:none">${amt}</span></label>`;
+  let extra=`<p class="sub">Add a basket? ${badge}</p>`+opt('checkbox','basket',sel.basket,P.basket.img,'Front basket',`${money(BASKET)} per booking ${tag('shop text says per day')}`,'+'+money(BASKET));
+  extra+=`<p class="sub">Taking a child along? ${badge} ${tag('which bikes fit')}</p>`+opt('radio','none',!sel.carrier,'','No child carrier','','')+CARRIERS.map(k=>opt('radio',k,sel.carrier===k,P[k].img,P[k].n,P[k].fit,'+'+money(price(k,n))+(n>1?`<small class="pday">${perDay(price(k,n),n)}</small>`:'/day')+odd(k,n))).join('');
+  $('pg-prod').innerHTML=`<div class="pgrid"><div class="photo"><img src="${p.img}" alt="Women's beach cruiser rental on 30A"><p>${tag('more photos from the shop')}</p></div>
+  <div class="info"><p class="label">Adult cruiser</p><h1>Women’s Beach Cruiser</h1>
+  <p>The go-to beach cruiser rental near you on 30A. Step-through frame and upright saddle for riders 5’2”+. Ready and waiting at Peddlers Pavilion.</p>
+  <p class="pprice" id="pprice">${d?`${money(price(p.id,d))} <small style="font-size:14px">for ${dword(d)}${d>1?' · '+perDay(price(p.id,d),d):''}</small>`:`From ${money(price(p.id,1))}/day <small style="font-size:14px">· ${weekText(p.id)}</small>`}</p>
+  <div class="spec"><div><small>Wheel size</small><b>26”</b></div><div><small>Speeds</small><b>Single</b></div><div><small>Fit height</small><b>5’2”+</b></div></div>
+  <p class="inc">Included: helmet and lock</p>
+  ${rateTable(p.id,d)}${extra}
+  <div class="buy"><button class="btn btn-blue btn-block" id="addbtn" onclick="addSelected()">${d?`Add to booking · ${money(unit)}`:'Pick dates and add'}</button><p class="after">Free delivery for 3 days or more, or free pickup. Choose with your dates.</p></div>
+  ${pickupBox(true)}
+  <p class="sub">Description</p><p>Built for 30A’s flat, paved Gulf-front path. The step-through frame makes getting on and off easy at every beach stop and trail access point. 4 to 7 days: $70. Lock and helmet included. Basket available as a $5 add-on ${tag('per day or per booking')}.</p>
+  <p class="sub">Good to know</p><ul style="margin-left:18px;font-size:15px"><li>Return your bikes by the agreed time. Late returns may result in an additional daily charge.</li><li>Cancel at least 48 hours before your start date for a full refund of the item price. No refunds for weather or early returns. ${tag('terms page differs')}</li></ul></div></div>`;
+  $('also').innerHTML=['unisex','baby','combo'].map(k=>card(P[k])).join('');
+}
+function choose(v,on){if(v==='basket')sel.basket=on;else sel.carrier=v==='none'?'':v;renderProduct();const i=$('pg-prod').querySelector(`input[data-v="${v}"]`);if(i)i.focus({preventScroll:true})}
+function addSelected(){const s={...sel};const add=()=>{addLine(s.id,s.basket,s.carrier);renderPage();openCart()};if(!days()){pend=add;openDates();return}add()}
+
+/* ---------- pages: each has its own address, so the Back button works ---------- */
+let here=null;const ypos={};
+const isProd=()=>location.hash===PROD;
+function go(h){if(view){after=null;closeSheet()}if(location.hash===h){scrollTo({top:0,behavior:'instant'});return}location.hash=h}
+function crumbs(){const name=$('cath1').textContent;const link=(h,x)=>`<a href="${h}" onclick="event.preventDefault();toCat()">${x}</a>`;
+  $('crumb').innerHTML=isProd()?`${link(CAT,'Shop')} / ${link(CAT,'Adult Bikes')} / <span>Women’s Beach Cruiser</span>`:`${link(CAT,'Shop')} / <span>${name}</span>`}
+function toCat(){if(S.chip!=='adult')setChip('adult');go(CAT)}
+function route(){
+  const prod=isProd(),next=prod?'prod':'cat';
+  if(view){view=null;after=pend=null;$('veil').hidden=true;document.body.classList.remove('locked')}
+  $('toast').hidden=true;
+  $('pg-cat').hidden=prod;$('chips').hidden=prod;$('cathero').hidden=prod;$('cattitle').hidden=prod;$('dsum').hidden=prod;
+  $('catmore').hidden=prod||S.chip!=='adult';$('pg-prod').hidden=!prod;$('prodmore').hidden=!prod;
+  document.title=prod?'Women’s Beach Cruiser Rental | Peddlers 30A (mock-up)':'Adult Bike Rentals on 30A | Beach Cruisers | Peddlers 30A (mock-up)';
+  crumbs();renderPage();
+  if(here!==next){here=next;scrollTo({top:prod?0:(ypos.cat||0),behavior:'instant'})}
+}
+history.scrollRestoration='manual';
+addEventListener('scroll',()=>{if(here==='cat'&&!isProd()&&!view)ypos.cat=scrollY},{passive:true});
+addEventListener('hashchange',route);
+
+/* ---------- 4. side cart ---------- */
+function totalsHTML(){const t=totals(),d=days();const row=(a,b)=>`<div><span>${a}</span><span>${b}</span></div>`;
+  return `<div class="tot">${S.cart.length?row(`Rental and add-ons${d?' · '+dword(d):''}${S.cart.some(c=>odd(c.id,d)||(c.carrier&&odd(c.carrier,d)))?' '+tag('check a price'):''}`,money(t.bikes)):''}${t.gear?row('Peddlers gear',money(t.gear)):''}${row(`Tax 7% ${tag('confirm')}`,money(t.tax))}${row(`Card fee 3.5% ${tag('confirm')}`,money(t.fee))}${S.cart.length?row(S.mode==='delivery'?'Delivery':'Pickup','Free'):''}<div class="big"><span>Total</span><span>${money(t.total)}</span></div></div>`}
+const modeToggle=()=>`<div class="toggle" style="margin-bottom:6px">${[['pickup','Pickup','Free, at the Pavilion'],['delivery','Delivery','Free, 3 days or more']].map(([k,n,t])=>`<button aria-pressed="${S.mode===k}" ${k==='delivery'&&tooShort(days())?'style="opacity:.55"':''} onclick="setMode('${k}')"><b>${n}</b><small>${t}</small></button>`).join('')}</div>`;
+const SHOP='10343 E County Hwy 30A, FL 32461';
+function pickupBox(short){const has=S.cart.length&&days();
+  const dates=has&&!short?`Pick up: ${dstr(S.start)}<br>Return to the Pavilion: ${dstr(S.end)} ${tag('return time')}<br>`:'';
+  return `<div class="pbox" id="pbox"><b>Pick up at Peddlers Pavilion</b>${SHOP} ${tag('town name')}<br>${MAPLINK}<br>${dates}${short?'':`Opening hours ${tag('website shows different hours')}<br>Free parking on site<br><a href="tel:+18502130040">(850) 213-0040</a>`}</div>`}
+function openCart(){
+  const d=days();
+  if(!count()){show('cart','side','My booking',`<div class="empty"><p>Your booking is empty.</p><p style="margin-top:14px"><button class="btn btn-blue" onclick="closeSheet()">See bikes</button></p></div>`);return}
+  const q=(l,i,n)=>`<span class="qty"><button onclick="qty('${l}',${i},-1)" aria-label="Remove one">&minus;</button><span>${n}</span><button onclick="qty('${l}',${i},1)" aria-label="Add one">+</button></span>`;
+  const part=(i,k,name,amt)=>`<small>${badge} ${name} ${k==='basket'?money(amt)+' per booking':withDay(amt,days()||1)}${odd(k,days()||1)} <button class="link" onclick="detach(${i},'${k}')" aria-label="Remove ${name}">Remove</button></small>`;
+  const bikes=S.cart.map((c,i)=>{const p=P[c.id];return `<div class="item"><img src="${p.img}" alt=""><div class="mid"><b>${p.n}</b>${isAddon(c.id)?`<small>${badge}</small>`:''}${c.id==='basket'?`<small>${money(BASKET)} per booking</small>`:`<small>Rental ${withDay(price(c.id,d||1),d||1)}${c.q>1?' each':''}</small>`}${c.basket?part(i,'basket','Front basket',BASKET):''}${c.carrier?part(i,c.carrier,P[c.carrier].n,price(c.carrier,d||1)):''}${q('cart',i,c.q)}</div><div class="amt">${money(lineUnit(c,d||1)*c.q)}${odd(c.id,d)}</div></div>`}).join('');
+  const gear=S.merch.map((m,i)=>`<div class="item"><img src="${mimg(m.id,m.color)}" alt=""><div class="mid"><b>${merchName(m)}</b>${q('merch',i,m.q)}</div><div class="amt">${money(M[m.id].p*m.q)}</div></div>`).join('');
+  const fits=S.cart.map((c,i)=>{if(isAddon(c.id))return'';const p=P[c.id];
+    const o=(p.basket&&!c.basket?['basket']:[]).concat(p.hitch&&!c.carrier?CARRIERS:[]);
+    const rows=o.map(k=>`<div class="fitrow"><img src="${P[k].img}" alt=""><span>${k==='basket'?'Front basket':P[k].n}<br>+${k==='basket'?money(BASKET)+' per booking':withDay(price(k,d||1),d||1)}${k==='basket'?'':odd(k,d)}</span><button onclick="attach(${i},'${k}')" aria-label="Add ${k==='basket'?'Front basket':P[k].n} to ${p.n.replace(/"/g,'&quot;')}">Add</button></div>`).join('');
+    const none=p.basket||p.hitch?'All fitting add-ons are added.':'No add-ons fit this bike.';
+    return `<p class="fitfor">For <b>${p.n}</b>${c.q>1?' (adds to 1 of '+c.q+')':''}</p>${rows||`<p style="font-size:13px">${none}</p>`}`}).join('');
+  const addons=fits?`<div class="merch"><h3>Add to your bikes</h3><p>${badge} Only what fits each bike is shown. ${tag('which bikes fit')}</p>${fits}</div>`:'';
+  const row=Object.entries(M).map(([k,m])=>`<div class="mrow" data-m="${k}"><img class="mimg" src="${mimg(k,S.pick[k].c)}" alt="Peddlers ${m.n}"><div>${m.n} · ${money(m.p)}${swatches(k)}${sizeSel(k,'c')}<button class="add" onclick="addMerch('${k}','c')" aria-label="Add ${m.n}">Add</button></div></div>`).join('');
+  show('cart','side','My booking',`${S.cart.length?(d?`<div class="dline stickd"><span>${dstr(S.start)} to ${dstr(S.end)} · ${dword(d)}</span><button class="link" onclick="openDates(openCart)">Change</button></div>`:`<div class="dline stickd"><span>Dates not picked yet</span><button class="link" onclick="openDates(openCart)">Pick dates</button></div>`)+modeToggle()+(tooShort(d)?'<p style="font-size:13px;margin-bottom:8px">Delivery needs 3 days or more. Change your dates to use it.</p>':''):''}${delivering()?'':pickupBox(true)}${bikes}${gear}
+  ${addons}<div class="merch"><h3>Take home some 30A</h3><p>Pick a colour, then tap Add. Handed over with your bikes.</p>${row}</div>${totalsHTML()}`,
+  `<button class="btn btn-sand btn-block" onclick="goCheckout()">Checkout · ${money(totals().total)}</button><p style="text-align:center;margin-top:8px"><button class="link" onclick="closeSheet()">Keep browsing</button></p>`);
+}
+
+/* ---------- 5. checkout ---------- */
+function goCheckout(){if(S.cart.length&&!days()){openDates(goCheckout);return}S.err=[];drawCheckout()}
+const lineList=()=>S.cart.map(x=>`${x.q} × ${P[x.id].n}${x.basket?' + basket (add-on)':''}${x.carrier?' + '+P[x.carrier].n+' (add-on)':''}${isAddon(x.id)?' (add-on)':''}`).concat(S.merch.map(m=>`${m.q} × ${merchName(m)}`));
+const esc=v=>v.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+/* sample only: no address service is called */
+const SAMPLES=['123 Sample Lane, Rosemary Beach, FL 32461','45 Example Court, Seaside, FL 32459','8 Demo Street, Inlet Beach, FL 32461'];
+function suggest(){$('sugg').innerHTML=`<div class="sugg"><p>Sample suggestions. The live site would fetch these from Google.</p>${SAMPLES.map((a,i)=>`<button type="button" onclick="useAddr(${i})">${a}</button>`).join('')}</div>`}
+const fixed=k=>{S.err=S.err.filter(x=>x!==k)};
+function useAddr(i){fixed('addr');S.co.addr=SAMPLES[i];const e=$('co-addr');e.value=SAMPLES[i];e.removeAttribute('aria-invalid');$('sugg').innerHTML='';$('co-notes').focus()}
+function drawCheckout(){
+  const c=S.co,d=days(),deliver=delivering();
+  const f=(k,l,type,ac,mode,extra)=>`<label class="f">${l}<input id="co-${k}" type="${type}" autocomplete="${ac}" ${mode?`inputmode="${mode}"`:''} value="${esc(c[k])}" aria-invalid="${S.err.includes(k)}" oninput="S.co.${k}=this.value;fixed('${k}');this.removeAttribute('aria-invalid')${extra?';'+extra:''}" ${extra?`onfocus="${extra}"`:''}></label>`;
+  show('checkout','wide','Checkout',`<button class="link" onclick="openCart()">&lsaquo; Back to my booking</button>
+  <div class="dline" style="margin-top:10px;display:block">${S.cart.length?`<b style="font-weight:500">${dstr(S.start)} to ${dstr(S.end)} · ${dword(d)} · ${S.mode==='delivery'?'Delivery':'Pickup at the Pavilion'}</b><br>`:''}${lineList().join('<br>')}</div>
+  ${S.cart.length?modeToggle():''}
+  <p style="text-align:right"><button class="link" onclick="sample()">Fill sample details (mock-up only)</button></p>
+  ${f('name','Full name','text','name')}${f('tel','Mobile number','tel','tel','tel')}${f('email','Email','email','email','email')}
+  ${deliver?f('addr','Delivery address on 30A (start typing)','text','off','','suggest()')+`<div id="sugg"></div><p id="plugin" style="font-size:12.5px;margin-top:6px">Address lookup plugin: Address Autocomplete for Google Maps (WooCommerce.com) <span class="tbc">to test</span></p><p style="font-size:13px;margin-top:6px">Delivery is free for bookings of 3 days or more.</p>`:pickupBox()}
+  <label class="f">Notes (optional)<textarea id="co-notes" rows="3" placeholder="${deliver?'Gate code, where to leave the bikes, anything we should know':'Anything we should know'}" oninput="S.co.notes=this.value">${esc(c.notes)}</textarea></label>
+  <label class="opt" style="margin-top:14px;${S.err.includes('agree')?'border-color:#c02424':''}"><input type="checkbox" id="co-agree" ${c.agree?'checked':''} onchange="S.co.agree=this.checked;fixed('agree');this.parentNode.style.borderColor=''"><span>I agree to the rental agreement</span></label>
+  <p style="margin-top:6px"><button class="link" id="readag" onclick="openAgreement()">Read the rental agreement</button></p>
+  <p class="sub">Payment</p>
+  <p style="font-size:14px;color:var(--ink)">We accept card payment only.</p>
+  <div class="cardf" aria-label="Card fields placeholder"><span>Card number</span><span>MM / YY</span><span>CVC</span></div>
+  <p style="font-size:12.5px;margin-top:6px">Secure card fields come from the payment provider. No card details are collected in this mock-up.</p>
+  <div style="margin-top:14px">${totalsHTML()}</div>${S.err.length?`<p class="err" role="alert">Please complete the boxes marked in red.</p>`:''}`,
+  `<button class="btn btn-blue btn-block" id="paybtn" onclick="pay()">Pay ${money(totals().total)}</button>`);
+}
+function sample(){Object.assign(S.co,{name:'Sample Guest',tel:'(555) 010-0199',email:'guest@example.com',addr:SAMPLES[0],notes:'Sample note: please call on arrival'});S.err=[];drawCheckout()}
+
+/* ---------- rental agreement ---------- */
+const AGREEMENT=`<p>By completing this purchase you are agreeing to the below, that you have also signed a digital copy of in our store.</p><p>Cancellation must be requested at least 48 hours prior to your reservation start date in order to receive a full refund of the item price.</p><p>EQUIPMENT RENTAL AND LIABILITY RELEASE AGREEMENT: By signing and/or using articles provided by Peddlers 30A, LLC (“Peddlers”), customer acknowledges that he or she assumes all responsibility and liability for injuries to persons or damages to property associated herein. Customer shall defend, indemnify against, and hold Peddlers 30A, LLC (“Peddlers”) and employees harmless from any and all claims arising out of the Customers use or use of provided articles by themselves or others, express or implied. Customer authorizes any charges for damaged, lost or stolen items that may occur even if the customer is not present. Customer authorizes Peddlers 30A, LLC (“Peddlers”) to charge the credit card on file for any and all damages and/or late, lost, or stolen articles provided to the customer (up to $450 per item), including bikes, helmets, baskets, locks, etc., as deemed appropriate by Peddlers 30A, LLC (“Peddlers”). If customer fails to return rented equipment by the agreed upon end time, customer also agrees that they will be charged for any additional time the item is missing. Florida state law states that when operating a bike between Sundown and Sunrise, bikes must be equipped with lights. If you plan to operate bicycles at night, Peddlers30A offers lights for purchase in addition to your rental. State law also states that cyclists under the age of 16 wear a helmet. It is the customers responsibility to ensure that anyone in their party adheres to state regulation. Peddlers30A is PCI compliant and customer authorizes Peddlers30A to charge for the previously noted reasons related to rental items, even if the card is not present at the time of said transaction. Peddlers30A does not offer any weather-related refunds and does not offer refunds for early returns. You agree to receive SMS and email from Peddlers and commonly owned businesses. MSG and data rates may apply. Send message varies. Reply STOP to cancel.</p><p>Stolen Bike Policy:</p><p>When a bike is reported missing or stolen, the customer will be charged for the replacement cost of the item (see cost list below). Once the customer has been charged they are entitled to a replacement bike at no additional cost for the remainder of their original rental period. If the bike is found and returned to Peddlers30A and in the same condition it was when it was originally within the original rental period the customer is entitled to a full refund of the lost bike charge. If the bike is found outside of the original rental period the customer will be charged $10 for each additional day the bike is missing (deducted from the lost bike charge). If any amount remains of the replacement cost of the lost bicycle, the customer is entitled to this amount being refunded. (i.e. a bike is lost and has a replacement cost of $300, this bike is found 10 days after the original end date of the rental, customer can receive $200 from the lost bike deposit).</p><p>Bike Prices (All Prices do not include sales tax, Sales tax will be charged)</p><p>HM/MC/26S/26” Huffy/26C (Oldest Generation)/Burleys – $250</p><p>24G/24S/24HF/All 20” and 16” – $250</p><p>26C300-400 and 26G300-400 – $300</p><p>Newest 26C and 26G, Trikes, 7 Speeds, BSB – $350</p><p>Kazoo – $400</p><p>Additional Disclaimers:</p><p>Lock your bike, all adult bikes come equipped with a bike lock. Locked bikes do not get stolen. If you have questions about how to operate your lock properly please contact Peddlers30A or talk with one of our staff at the store.</p><p>Beginning in 2025, Walton County Sheriff’s office will be removing any “abandoned” bikes in roadways or in the scenic 30A right of Way. If Peddlers30A has to recover your bike from the sheriff’s office the customer will be responsible for a $30 impound pickup fee.</p><p>If a customer bike is impounded by any HOA or neighborhood association, the customer will be responsible for the cost of Peddlers30A recovery of our property. Charges range from $20 to $150 and is determined by the neighborhood HOA and not by Peddlers30A.</p>`;
+let coY=0;
+function openAgreement(){coY=document.querySelector('.sheet-b').scrollTop;const c=S.co,d=days(),none='<span style="color:#8a8a8a">Not filled yet</span>';
+  const kv=[['Name',c.name?esc(c.name):none],['Mobile',c.tel?esc(c.tel):none],['Email',c.email?esc(c.email):none]]
+   .concat(S.cart.length?[['Dates',`${dstr(S.start)} to ${dstr(S.end)} · ${dword(d)}`],[S.mode==='delivery'?'Delivery to':'Pickup',S.mode==='delivery'?(c.addr?esc(c.addr):none):`Peddlers Pavilion, ${SHOP}`]]:[])
+   .concat([...(c.notes.trim()?[['Notes',esc(c.notes)]]:[]),['Items',lineList().join('<br>')],['Total',money(totals().total)]]);
+  show('agreement','wide','Rental agreement',`<p class="sub" style="margin-top:0">Your booking</p><dl class="kv">${kv.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>
+  <p style="margin-top:12px;color:var(--ink);font-size:14px">Cancel at least 48 hours before your start date for a full refund of the item price. ${tag('terms page differs')}</p>
+  <p class="sub">Terms</p><p style="font-size:12.5px">Wording copied from the live checkout. Scroll to read it all.</p><div class="legal" tabindex="0" aria-label="Agreement terms">${AGREEMENT}</div>`,
+  `<button class="btn btn-blue btn-block" onclick="S.co.agree=true;fixed('agree');backToCheckout()">I agree</button><p style="text-align:center;margin-top:8px"><button class="link" onclick="backToCheckout()">Back to checkout</button></p>`);
+}
+function backToCheckout(){drawCheckout();document.querySelector('.sheet-b').scrollTop=coY;$('readag').focus({preventScroll:true})}
+function pay(){if(fixMode()){drawCheckout();toast('Delivery needs 3 days or more');return}const c=S.co,need=['name','tel','email'];if(S.mode==='delivery'&&S.cart.length)need.push('addr');
+  S.err=need.filter(k=>!c[k].trim());if(c.email&&!/^\S+@\S+\.\S+$/.test(c.email)&&!S.err.includes('email'))S.err.push('email');if(!c.agree)S.err.push('agree');
+  if(S.err.length){drawCheckout();const e=document.querySelector('[aria-invalid=true]');if(e)e.focus();else document.querySelector('.err').scrollIntoView({block:'nearest'});return}
+  const t=totals().total,has=S.cart.length,d=days();
+  const info=(has?`${dstr(S.start)} to ${dstr(S.end)} · ${dword(d)}`:'Peddlers gear')+(delivering()?`<br>We deliver to: ${esc(c.addr)} ${tag('delivery times')}`:'')+(c.notes.trim()?`<br>Your note: ${esc(c.notes)}`:'');
+  show('done','wide','Booking confirmed',`<div class="done"><div class="tick">&#10003;</div><h3 style="color:var(--p3);font-weight:500;font-size:22px">You're booked</h3><p style="margin-top:8px">${info}</p>${delivering()?'':pickupBox()}<p style="margin-top:8px;color:var(--ink)">Total ${money(t)}</p><p style="margin-top:12px;font-size:14px">A real booking would send an email and a text.<br>This is a mock-up. Nothing was booked or charged.</p></div>`,`<button class="btn btn-blue btn-block" onclick="reset()">Start over</button>`);
+}
+
+function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(t._h);t._h=setTimeout(()=>t.hidden=true,1800)}
+function reset(){after=null;if(view)closeSheet();S=fresh();sel={id:'womens',basket:false,carrier:''};ypos.cat=0;setChip('adult');go(CAT);scrollTo({top:0,behavior:'instant'})}
+route();
+</script>
+<script>(function(){const b=document.querySelector('.mockbar'),f=()=>document.documentElement.style.setProperty('--mb',b.offsetHeight+'px');new ResizeObserver(f).observe(b);f()})()</script>
+</body>
+</html>
