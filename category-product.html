@@ -275,6 +275,11 @@ label.f textarea{display:block;width:100%;border:1px solid #bbb;padding:12px;mar
 .faq details p{margin-top:8px;font-size:15px}
 .band{text-align:center;color:var(--p3);font-size:22px;padding:6px 16px 0}
 @media(min-width:800px){.pgrid{grid-template-columns:1.1fr 1fr;gap:40px;padding-top:22px}.photo{position:sticky;top:88px}.photo img{height:460px}.info h1{font-size:42px}.also .grid{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:0 auto}}
+.rates thead th,.rates thead td{font-size:12px;color:var(--text);border-bottom:2px solid #ccc}
+.rates th{width:44%}.rates td{white-space:nowrap}
+.datebox.pdates{margin:6px 0 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
+.datebox.pdates .btn{grid-column:auto;width:auto;height:100%;padding:0 12px;font-size:13px}
+.pdates .dfield{padding:7px 10px}.pdates .dfield small{font-size:10px;white-space:nowrap}.pdates .dfield b{font-size:15px;white-space:nowrap}
 .mockbar{position:fixed;top:0;left:0;right:0;z-index:50}
 body{padding-top:var(--mb,34px)}
 .stick{top:var(--mb,34px)}
@@ -430,11 +435,16 @@ function price(id,d){d=d||1;return id==='basket'?BASKET:RATE[id][d-1]}
 const weekText=id=>{const r=RATE[id];return r[3]===r[6]?`4–7 days ${money(r[3])}`:`7 days ${money(r[6])}`};
 function rateTable(id,d){
   const r=RATE[id],rows=[];
-  for(let i=0;i<7;){let j=i;while(j<6&&r[j+1]===r[i])j++;rows.push([i+1,j+1,money(r[i])]);i=j+1}
+  for(let i=0;i<7;){let j=i;while(j<6&&r[j+1]===r[i])j++;rows.push([i+1,j+1]);i=j+1}
   const step=r[7]-r[6];
-  if(r.slice(7).every((v,k)=>v-r[6+k]===step))rows.push([8,14,`+${money(step)} a day · 14 days ${money(r[13])}`]);
-  else for(let i=7;i<14;i++)rows.push([i+1,i+1,money(r[i])]);
-  return `<p class="sub">Rates</p><table class="rates">${rows.map(([x,y,v])=>`<tr class="${d>=x&&d<=y?'on':''}"><th>${x===y?dword(x):`${x}–${y} days`}${x===y?odd(id,x):''}</th><td>${v}</td></tr>`).join('')}</table><p style="font-size:12.5px;margin-top:6px">Price per item. Online booking is up to 14 days.</p>`;
+  if(r.slice(7).every((v,k)=>v-r[6+k]===step))rows.push([8,14]);
+  else for(let i=7;i<14;i++)rows.push([i+1,i+1]);
+  const span=(x,y)=>x===y?money(x):`${money(x)}–${money(y)}`;
+  return `<p class="sub">Rates</p><table class="rates"><thead><tr><th>Days</th><td>Price</td><td>Per day</td></tr></thead>${rows.map(([x,y])=>{
+    const on=d>=x&&d<=y,t=r.slice(x-1,y),pd=t.map((v,k)=>v/(x+k)),lo=Math.min(...pd),hi=Math.max(...pd);
+    const total=on?money(r[d-1]):span(Math.min(...t),Math.max(...t));
+    const each=on?money(r[d-1]/d):Math.abs(hi-lo)<.005?money(hi):`${money(hi)}–${money(lo)}`;
+    return `<tr class="${on?'on':''}"><th>${x===y?dword(x):`${x}–${y} days`}${on&&x!==y?` <small>(your ${dword(d)})</small>`:''}${x===y?odd(id,x):''}</th><td>${total}</td><td>${each}</td></tr>`}).join('')}</table><p style="font-size:12.5px;margin-top:6px">Price per item. Online booking is up to 14 days.</p>`;
 }
 const lineUnit=(c,d)=>price(c.id,d)+(c.basket?BASKET:0)+(c.carrier?price(c.carrier,d):0);
 function totals(){const d=days()||1;const bikes=S.cart.reduce((t,c)=>t+lineUnit(c,d)*c.q,0);const gear=S.merch.reduce((t,m)=>t+M[m.id].p*m.q,0);
@@ -546,7 +556,7 @@ function renderProduct(){
   <div class="spec"><div><small>Wheel size</small><b>26”</b></div><div><small>Speeds</small><b>Single</b></div><div><small>Fit height</small><b>5’2”+</b></div></div>
   <p class="inc">Included: helmet and lock</p>
   ${rateTable(p.id,d)}${extra}
-  <div class="buy"><button class="btn btn-blue btn-block" id="addbtn" onclick="addSelected()">${d?`Add to booking · ${money(unit)}`:'Pick dates and add'}</button><p class="after">Free delivery for 3 days or more, or free pickup. Choose with your dates.</p></div>
+  <div class="buy"><p class="sub">Your dates</p><div class="datebox pdates" id="pdates">${$('datebox').innerHTML}</div><button class="btn btn-blue btn-block" id="addbtn" onclick="addSelected()">${d?`Add to booking · ${money(unit)}`:'Pick dates and add'}</button><p class="after">Free delivery for 3 days or more, or free pickup. Choose with your dates.</p></div>
   ${pickupBox(true)}
   <p class="sub">Description</p><p>Built for 30A’s flat, paved Gulf-front path. The step-through frame makes getting on and off easy at every beach stop and trail access point. 4 to 7 days: $70. Lock and helmet included. Basket available as a $5 add-on ${tag('per day or per booking')}.</p>
   <p class="sub">Good to know</p><ul style="margin-left:18px;font-size:15px"><li>Return your bikes by the agreed time. Late returns may result in an additional daily charge.</li><li>Cancel at least 48 hours before your start date for a full refund of the item price. No refunds for weather or early returns. ${tag('terms page differs')}</li></ul></div></div>`;
@@ -566,7 +576,7 @@ function route(){
   const prod=isProd(),next=prod?'prod':'cat';
   if(view){view=null;after=pend=null;$('veil').hidden=true;document.body.classList.remove('locked')}
   $('toast').hidden=true;
-  $('pg-cat').hidden=prod;$('chips').hidden=prod;$('cathero').hidden=prod;$('cattitle').hidden=prod;$('dsum').hidden=prod;
+  $('pg-cat').hidden=prod;$('stick').hidden=prod;$('chips').hidden=prod;$('cathero').hidden=prod;$('cattitle').hidden=prod;$('dsum').hidden=prod;
   $('catmore').hidden=prod||S.chip!=='adult';$('pg-prod').hidden=!prod;$('prodmore').hidden=!prod;
   document.title=prod?'Women’s Beach Cruiser Rental | Peddlers 30A (mock-up)':'Adult Bike Rentals on 30A | Beach Cruisers | Peddlers 30A (mock-up)';
   crumbs();renderPage();
