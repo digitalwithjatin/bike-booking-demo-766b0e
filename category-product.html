@@ -280,6 +280,14 @@ label.f textarea{display:block;width:100%;border:1px solid #bbb;padding:12px;mar
 .datebox.pdates{margin:6px 0 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto}
 .datebox.pdates .btn{grid-column:auto;width:auto;height:100%;padding:0 12px;font-size:13px}
 .pdates .dfield{padding:7px 10px}.pdates .dfield small{font-size:10px;white-space:nowrap}.pdates .dfield b{font-size:15px;white-space:nowrap}
+.wkb{display:inline-block;background:var(--p1);color:#fff;font-weight:700;font-size:17px;padding:4px 10px;margin-left:8px;vertical-align:3px}
+.rates tr.week th,.rates tr.week td{background:var(--p1);color:#fff;font-weight:700}
+.inc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--ink)}
+.inc small{text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--text)}
+.inc span{display:inline-flex;align-items:center;gap:7px;border:1px solid #ddd;padding:7px 14px 7px 10px;font-weight:500}
+.inc svg{width:24px;height:24px;fill:none;stroke:var(--p1);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.buy .after{background:#e3e8f8;border-left:4px solid var(--p1);color:var(--ink);font-weight:700;font-size:15px;text-align:left;padding:11px 12px}
+.title p{max-width:640px;margin:4px auto 8px;font-size:15px;padding:0 16px}
 .mockbar{position:fixed;top:0;left:0;right:0;z-index:50}
 body{padding-top:var(--mb,34px)}
 .stick{top:var(--mb,34px)}
@@ -309,11 +317,11 @@ body{padding-top:var(--mb,34px)}
 <section class="hero" id="cathero">
   <p class="eyebrow">Bike rentals on 30A</p>
   <h1 id="cath1">Adult Bikes</h1>
-  <p class="lead">Whether you're planning a sunrise ride through Rosemary Beach or a sunset ride to Alys Beach, we have a bike for it.</p>
+  <p class="lead">Whether you're planning a sunrise ride through Rosemary Beach or a sunset journey to Alys Beach, our team is here to curate your perfect coastal transit.</p>
 </section>
 
 <main class="wrap" id="shop">
-  <div class="title" id="cattitle"><h2>Largest Bike Rental</h2></div>
+  <div class="title" id="cattitle"><h2>Largest Bike Rental</h2><p>Peddlers is known for super friendly service and a HUGE selection of bikes for all ages and styles.</p></div>
   <div class="stick" id="stick"><div class="datebox" id="datebox"></div>
   <nav class="chips" id="chips" aria-label="Product groups"></nav></div>
   <p class="dsum" id="dsum"></p>
@@ -327,9 +335,9 @@ body{padding-top:var(--mb,34px)}
 <div id="catmore">
   <section class="text" style="border-top:1px solid #e5e5e5">
     <p class="label">The 30A way</p>
-    <h2>Bike Rentals Made Easy on 30A</h2>
-    <p>From family cruiser setups to child trailers and tag-alongs, we equip you with everything needed to ride 30A with ease.</p>
-    <p>Our bikes are tested and tuned every day. When you rent with Peddlers 30A, you get helmet fitting, a quality lock and local route tips to make your trip easy.</p>
+    <h2>Local Introduction</h2>
+    <p>From family cruiser setups to high-performance electric rides, we equip you with everything needed to ride 30A with ease. <span class="tbc">electric bikes offered?</span></p>
+    <p>Each piece of equipment in our fleet is tested and tuned every single day. When you rent with Peddlers 30A, you receive complimentary helmet fitting, quality locks, and insider route maps to make your trip effortless.</p>
   </section>
   <section class="cta">
     <p style="font-size:27px;max-width:none">Your 30A Story Begins Here</p>
@@ -337,11 +345,11 @@ body{padding-top:var(--mb,34px)}
     <a class="btn call" href="tel:+18502130040">Contact our team</a>
   </section>
   <section class="faq" style="padding-top:30px"><h2>Common Inquiries</h2>
-<details><summary>How much does it cost to rent a bike on 30A?</summary><p>Prices per day start at $30 (Monkey Faction) and $40 for standard beach cruisers. Most kids bikes are $40 and the kids tricycle is $50. 7-speed bikes are $50. The Kazoo Kids Tandem is $60 and the Bike and Burley Combo is $70. Every rental includes a helmet and lock.</p></details>
-<details><summary>Does Peddlers 30A deliver bikes to vacation rentals?</summary><p>Yes. Delivery is free to all 30A communities, from Inlet Beach to Miramar Beach, for bookings of 3 days or more. <span class="tbc">delivery times</span></p></details>
-<details><summary>What’s included with a Peddlers 30A bike rental?</summary><p>Every full rental includes a helmet and a lock at no extra charge. A bike basket is available as a $5 add-on <span class="tbc">per day or per booking</span>. Tax and card fee are added at checkout. <span class="tbc">confirm</span></p></details>
-<details><summary>Do you rent kids bikes on 30A?</summary><p>Yes. Peddlers carries kids bikes in 16″, 20″ and 24″ sizes, plus kids tricycles, the Kazoo Kids Tandem, Baby Seat Bicycle, Burley trailer combo, Wee HOO trail-a-bike and Tug A Bug tag-along. Peddlers is the only shop on 30A carrying Wee HOO and Tug A Bug rentals. <span class="tbc">confirm claim</span></p></details>
-<details><summary>Can I walk in without a reservation?</summary><p>Yes. Walk-ins are welcome during business hours at the Peddlers Pavilion, 10343 E County Hwy 30A, Rosemary Beach, FL 32461 <span class="tbc">town name</span>. You can also book online.</p></details>
+<details><summary>How much does it cost to rent a bike on 30A?</summary><p>Beach cruisers start at $30/day (Monkey Faction) and $40/day for standard cruisers. Kids bikes are $40/day. 7-speed bikes are $50/day. Family options like the Kazoo Kids Tandem are $60/day and the Bike + Burley Combo is $70/day. Every rental includes a helmet and lock.</p></details>
+<details><summary>Does Peddlers 30A deliver bikes to vacation rentals?</summary><p>Yes. Peddlers delivers to vacation rentals across all 30A communities, from Inlet Beach to Miramar Beach. Call 850-213-0040 or book online to arrange delivery. We coordinate timing directly with you.</p></details>
+<details><summary>What’s included with a Peddlers 30A bike rental?</summary><p>Every full rental includes a helmet and a lock at no extra charge. A bike basket is available as a $5/day add-on. No other fees or deposits are required beyond the rental rate. <span class="tbc">tax and card fee are added at checkout</span></p></details>
+<details><summary>Do you rent kids bikes on 30A?</summary><p>Yes. Peddlers carries kids bikes in 16″, 20″, and 24″ sizes, plus kids tricycles, the Kazoo Kids Tandem, Baby Seat Bicycle, Burley trailer combo, Wee HOO trail-a-bike, and Tug A Bug tag-along. Peddlers is the only shop on 30A carrying Wee HOO and Tug A Bug rentals. <span class="tbc">confirm claim</span></p></details>
+<details><summary>Can I walk in without a reservation?</summary><p>Yes. Walk-ins are welcome during business hours at the Peddlers Pavilion, 10343 E County Hwy 30A, Rosemary Beach, FL 32461. Online reservations are also available at peddlers30a.com if you'd like to book ahead. <span class="tbc">town name</span></p></details>
   </section>
 </div>
 
@@ -350,8 +358,8 @@ body{padding-top:var(--mb,34px)}
   <section class="text">
     <p class="label">The 30A way</p>
     <h2>The Ride 30A Was Made For</h2>
-    <p>The best beach cruiser rental near you is at Peddlers Pavilion in Rosemary Beach, on Scenic Highway 30A. Women’s beach cruisers roll out tuned and ready every morning. The step-through frame makes mounting easy anywhere along 30A, and the comfortable saddle and upright riding position keep you relaxed on a full coastal cruise.</p>
-    <p>Alys Beach is a short, flat ride west on the path. If you’re staying a few days, the rate for 4 to 7 days is $70. Delivery is free to all 30A communities for bookings of 3 days or more.</p>
+    <p>Women’s beach cruisers roll out tuned and ready every morning.</p>
+
   </section>
   <section class="cta">
     <p style="font-size:27px;max-width:none">Adventure is around every corner.</p>
@@ -384,27 +392,27 @@ const RATE={"womens":[40,50,60,70,70,70,70,80,90,100,110,120,130,140],"mens":[40
 const BASKET=5, TAX=.07, CARD=.035; /* tax and card fee match the live checkout. Delivery is free. */
 /* id, name, group, image, price list, fit line, can take basket, can take child carrier */
 const R=[
-['womens',"Women's Beach Cruiser",'adult','2022/01/26C.jpg','cruiser',"Riders 5'2\"+ · step-through",1,1],
-['mens',"Men's Beach Cruiser",'adult','2022/01/HM.jpg','cruiser',"Riders 5'6\"+",1,1],
-['unisex','Unisex Beach Cruiser','adult','2019/11/Unisex-Seafoam.jpg','cruiser',"Riders 5'6\"+",1,1],
-['m7',"Men's 7-Speed Bike",'adult','2022/01/7-Speed-Mens-new-site.jpg','spd',"Riders 5'4\"+ · gears",1,1],
-['u7','Unisex 7-Speed Bike','adult','2022/01/7-Speed-Unisex-new-site.jpg','spd',"Riders 5'4\"+ · gears",1,1],
-['trike','Adult Beach Tricycle','adult','2019/11/Adult-Trike-Colors-Vary-new-site.jpg','trike','Three wheels · low step-through',0,0],
-['g16','16" Girls Beach Cruiser','kids','2022/01/16P-new-site.jpg','cruiser',"Ages 4–7 · 3'8\"–4'4\"",1,0],
-['b16','16" Boys Beach Cruiser','kids','2022/01/16-inch-Boys-new-site.jpg','cruiser',"Ages 4–7 · 3'8\"–4'4\"",1,0],
-['k20b','20" Kids Cruiser, Blue','kids','2022/01/20BL-new-site.jpg','cruiser',"Ages 6–9 · 4'0\"–4'8\"",1,0],
-['k20c','20" Kids Cruiser, Coral','kids','2022/01/20C-new-site.jpg','cruiser',"Ages 6–9 · 4'0\"–4'8\"",1,0],
-['k24g','24" Kids Cruiser, Gray','kids','2022/01/24G-new-site.jpg','cruiser',"Ages 8–12 · 4'5\"–5'0\"",1,0],
-['k24s','24" Kids Cruiser, Seafoam','kids','2022/01/24hf-newsite.jpg','cruiser',"Ages 8–12 · 4'6\"–5'2\"",1,0],
-['ktrike','Kids Beach Tricycle','kids','2022/01/Kids-Trike-new-site.jpg','trike','Ages 2–5',0,0],
-['monkey','Monkey Faction Cruiser','kids','2019/11/MonkeyFaction.jpg','monkey','Fat tires, playful ride',0,0],
-['combo','Bike and Burley Combo','along','2019/11/Burley.jpg','combo','Combo: adult cruiser + trailer for up to 2 kids',1,0],
-['baby','Baby Seat Bicycle, Rear Mount','along','2019/11/Babyseat-Bikes.jpg','baby',"Child 1–4 · adult 5'2\"+",1,0],
-['kazoo',"Kazoo Kid's Tandem Bike",'along','2019/11/Kazoo_lg-1.png','kazoo','Adult + child 3–10, riding behind',0,0],
-['burley','Burley Child Trailer','along','2019/11/Burley.jpg','hitch','Up to 2 kids · attaches to a bike',0,0],
-['tug','Tug A Bug Tag-Along','along','2019/11/tug-a-bug-bike-trailer_1.jpg','hitch','Ages 3–9 · child pedals along',0,0],
-['weehoo','Wee HOO Trail-A-Bike','along','2022/01/Weehoo-attachment.jpg','hitch','Ages 3–8 · attaches to a bike',0,0],
-['basket','Bike Basket Add-On','addon','2024/05/Bike-Basket.jpg','basket','Front handlebar basket',0,0]
+['womens',"Women's Beach Cruiser",'adult','2022/01/26C.jpg','cruiser','Fit height 5’2”+',1,1],
+['mens',"Men's Beach Cruiser",'adult','2022/01/HM.jpg','cruiser','Fit height 5’6”+',1,1],
+['unisex','Unisex Beach Cruiser','adult','2019/11/Unisex-Seafoam.jpg','cruiser','Fit height 5’6”+',1,1],
+['m7',"Men's 7-Speed Bike",'adult','2022/01/7-Speed-Mens-new-site.jpg','spd','7-Speed · Fit height 5’4”+',1,1],
+['u7','Unisex 7-Speed Bike','adult','2022/01/7-Speed-Unisex-new-site.jpg','spd','7-Speed · Fit height 5’4”+',1,1],
+['trike','Adult Beach Tricycle','adult','2019/11/Adult-Trike-Colors-Vary-new-site.jpg','trike','3-Wheel · Low Step',0,0],
+['g16','16" Girls Beach Cruiser','kids','2022/01/16P-new-site.jpg','cruiser','Rider age 4–7 Yrs · 3’8”–4’4”',1,0],
+['b16','16" Boys Beach Cruiser','kids','2022/01/16-inch-Boys-new-site.jpg','cruiser','Rider age 4–7 Yrs · 3’8”–4’4”',1,0],
+['k20b','20" Kids Cruiser, Blue','kids','2022/01/20BL-new-site.jpg','cruiser','Rider age 6–9 Yrs · 4’0”–4’8”',1,0],
+['k20c','20" Kids Cruiser, Coral','kids','2022/01/20C-new-site.jpg','cruiser','Rider age 6–9 Yrs · 4’0”–4’8”',1,0],
+['k24g','24" Kids Cruiser, Gray','kids','2022/01/24G-new-site.jpg','cruiser','Rider age 8–12 Yrs · 4’5”–5’0”',1,0],
+['k24s','24" Kids Cruiser, Seafoam','kids','2022/01/24hf-newsite.jpg','cruiser','Rider age 8–12 Yrs · 4’6”–5’2”',1,0],
+['ktrike','Kids Beach Tricycle','kids','2022/01/Kids-Trike-new-site.jpg','trike','3-Wheel · Rider age 2–5 Yrs',0,0],
+['monkey','Monkey Faction Cruiser','kids','2019/11/MonkeyFaction.jpg','monkey','Fat Tire · Universal fit',0,0],
+['combo','Bike and Burley Combo','along','2019/11/Burley.jpg','combo','Cruiser + Burley · Child capacity 2 Kids',1,0],
+['baby','Baby Seat Bicycle, Rear Mount','along','2019/11/Babyseat-Bikes.jpg','baby','Child age 1–4 Yrs · Adult 5’2”+',1,0],
+['kazoo',"Kazoo Kid's Tandem Bike",'along','2019/11/Kazoo_lg-1.png','kazoo','Tandem · Child age 3–10 Yrs',0,0],
+['burley','Burley Child Trailer','along','2019/11/Burley.jpg','hitch','Child capacity 2 Kids · Attaches to your bike',0,0],
+['tug','Tug A Bug Tag-Along','along','2019/11/tug-a-bug-bike-trailer_1.jpg','hitch','Child age 3–9 Yrs · Attaches to your bike',0,0],
+['weehoo','Wee HOO Trail-A-Bike','along','2022/01/Weehoo-attachment.jpg','hitch','Child age 3–8 Yrs · Attaches to your bike',0,0],
+['basket','Bike Basket Add-On','addon','2024/05/Bike-Basket.jpg','basket','Mounts on handlebar · Fits with all bikes',0,0]
 ];
 const P={};R.forEach(r=>P[r[0]]={id:r[0],n:r[1],g:r[2],img:UP+r[3],l:r[4],fit:r[5],basket:r[6],hitch:r[7]});
 const CARRIERS=['burley','tug','weehoo'];
@@ -444,7 +452,7 @@ function rateTable(id,d){
     const on=d>=x&&d<=y,t=r.slice(x-1,y),pd=t.map((v,k)=>v/(x+k)),lo=Math.min(...pd),hi=Math.max(...pd);
     const total=on?money(r[d-1]):span(Math.min(...t),Math.max(...t));
     const each=on?money(r[d-1]/d):Math.abs(hi-lo)<.005?money(hi):`${money(hi)}–${money(lo)}`;
-    return `<tr class="${on?'on':''}"><th>${x===y?dword(x):`${x}–${y} days`}${on&&x!==y?` <small>(your ${dword(d)})</small>`:''}${x===y?odd(id,x):''}</th><td>${total}</td><td>${each}</td></tr>`}).join('')}</table><p style="font-size:12.5px;margin-top:6px">Price per item. Online booking is up to 14 days.</p>`;
+    return `<tr class="${x===4&&y===7?'week':on?'on':''}"><th>${x===y?dword(x):`${x}–${y} days`}${on&&x!==y?` <small>(your ${dword(d)})</small>`:''}${x===y?odd(id,x):''}</th><td>${total}</td><td>${each}</td></tr>`}).join('')}</table>`;
 }
 const lineUnit=(c,d)=>price(c.id,d)+(c.basket?BASKET:0)+(c.carrier?price(c.carrier,d):0);
 function totals(){const d=days()||1;const bikes=S.cart.reduce((t,c)=>t+lineUnit(c,d)*c.q,0);const gear=S.merch.reduce((t,m)=>t+M[m.id].p*m.q,0);
@@ -464,7 +472,7 @@ function renderPage(){
   const d=days();
   const field=(l,v)=>`<button class="dfield" onclick="openDates()"><small>${l}</small><b class="${v?'':'unset'}">${v?dstr(v):'Pick a date'}</b></button>`;
   $('datebox').innerHTML=field(S.mode==='delivery'?'Delivery date':'Pickup date',d?S.start:null)+field('Return date',d?S.end:null)+`<button class="btn btn-blue" onclick="openDates()" aria-label="${d?'Change dates':'Pick dates'}">${d?'Change':'Pick'}</button>`;
-  $('dsum').textContent=d?`${dword(d)} · ${S.mode==='delivery'?'Free delivery':'Pickup at the Pavilion'}`:'Pick your dates once. Delivery is free for 3 days or more.';
+  $('dsum').textContent=d?`${dword(d)} · ${S.mode==='delivery'?'Free delivery':'Pickup at the Pavilion'}`:'Free delivery for 3 days or more, or free pickup. Choose with your dates.';
   $('chips').innerHTML=CHIPS.map(([k,n,f])=>`<button aria-pressed="${S.chip===k}" onclick="setChip('${k}')">${n} (${f?Object.values(P).filter(f).length:Object.keys(M).length})</button>`).join('');
   if(S.chip==='merch'){
     $('grid').innerHTML=`<p class="note">Peddlers gear is handed over with your bikes. ${tag('confirm handover')}</p>`+Object.entries(M).map(([k,m])=>{
@@ -483,7 +491,7 @@ function card(p){const d=days();
       const plain=S.cart.find(c=>c.id===p.id&&!c.basket&&!c.carrier);
       const total=S.cart.filter(c=>c.id===p.id).reduce((t,c)=>t+c.q,0);
       return `<article class="card"><button class="media" onclick="openProduct('${p.id}')" aria-label="Details: ${p.n.replace(/"/g,'&quot;')}"><img src="${p.img}" alt="" loading="lazy">${isAddon(p.id)?badge:''}</button><h3><button onclick="openProduct('${p.id}')">${p.n}</button></h3><p class="fit">${p.fit}</p>
-      <p class="price">${p.id==='basket'?`${money(BASKET)} per booking`:d?`${dword(d)}: <b>${money(price(p.id,d))}</b>${d>1?`<small class="pday">${perDay(price(p.id,d),d)}</small>`:''}`:`From ${money(price(p.id,1))}/day<small class="wk">${weekText(p.id)}</small>`}${p.id==='basket'?'':odd(p.id,d)}</p>
+      <p class="price">${p.id==='basket'?`${money(BASKET)}/day`:d?`${dword(d)}: <b>${money(price(p.id,d))}</b>${d>1?`<small class="pday">${perDay(price(p.id,d),d)}</small>`:''}`:`From ${money(price(p.id,1))}/day<small class="wk">${weekText(p.id)}</small>`}${p.id==='basket'?'':odd(p.id,d)}</p>
       <div class="foot">${plain?`<div class="added"><button onclick="qtyCard('${p.id}',-1)" aria-label="Remove one">&minus;</button><span>${total} added</span><button onclick="qtyCard('${p.id}',1)" aria-label="Add one">+</button></div>`:`<button class="btn btn-line" onclick="quickAdd('${p.id}')">${total?'Add another':'Add'}</button>`}</div></article>`}
 function setChip(k){S.chip=k;$('cath1').textContent=k==='all'?'Bike Rentals':CHIPS.find(c=>c[0]===k)[1];document.querySelector('#cathero .lead').hidden=k!=='adult';$('catmore').hidden=k!=='adult';renderPage();crumbs()}
 
@@ -547,20 +555,20 @@ function openProduct(id){if(id==='womens'){go(PROD);return}toast("Mock-up: only 
 function renderProduct(){
   const p=P.womens,d=days(),n=d||1,unit=lineUnit(sel,n);
   const opt=(type,val,checked,img,title,sub,amt)=>`<label class="opt"><input type="${type}" name="${type==='radio'?'carrier':val}" data-v="${val}" ${checked?'checked':''} onchange="choose('${val}',this.checked)">${img?`<img src="${img}" alt="">`:''}<span>${title}${sub?`<small>${sub}</small>`:''}</span><span style="flex:none">${amt}</span></label>`;
-  let extra=`<p class="sub">Add a basket? ${badge}</p>`+opt('checkbox','basket',sel.basket,P.basket.img,'Front basket',`${money(BASKET)} per booking ${tag('shop text says per day')}`,'+'+money(BASKET));
-  extra+=`<p class="sub">Taking a child along? ${badge} ${tag('which bikes fit')}</p>`+opt('radio','none',!sel.carrier,'','No child carrier','','')+CARRIERS.map(k=>opt('radio',k,sel.carrier===k,P[k].img,P[k].n,P[k].fit,'+'+money(price(k,n))+(n>1?`<small class="pday">${perDay(price(k,n),n)}</small>`:'/day')+odd(k,n))).join('');
+  let extra=`<p class="sub">Pairs well with ${badge}</p>`+opt('checkbox','basket',sel.basket,P.basket.img,P.basket.n,P.basket.fit,`${money(BASKET)}/day`)+`<p style="margin-top:4px">${tag('booking form adds $5 once, not per day')}</p>`;
+  extra+=`<p class="sub">Take Your Kids Along ${badge} ${tag('which bikes fit')}</p>`+opt('radio','none',!sel.carrier,'','No child carrier','','')+CARRIERS.map(k=>opt('radio',k,sel.carrier===k,P[k].img,P[k].n,P[k].fit,'+'+money(price(k,n))+`<small class="pday">${n>1?perDay(price(k,n),n):'for 1 day'}</small>`+odd(k,n))).join('');
   $('pg-prod').innerHTML=`<div class="pgrid"><div class="photo"><img src="${p.img}" alt="Women's beach cruiser rental on 30A"><p>${tag('more photos from the shop')}</p></div>
   <div class="info"><p class="label">Adult cruiser</p><h1>Women’s Beach Cruiser</h1>
-  <p>The go-to beach cruiser rental near you on 30A. Step-through frame and upright saddle for riders 5’2”+. Ready and waiting at Peddlers Pavilion.</p>
-  <p class="pprice" id="pprice">${d?`${money(price(p.id,d))} <small style="font-size:14px">for ${dword(d)}${d>1?' · '+perDay(price(p.id,d),d):''}</small>`:`From ${money(price(p.id,1))}/day <small style="font-size:14px">· ${weekText(p.id)}</small>`}</p>
+  <p>The go-to beach cruiser rental near you on 30A. Ready and waiting at Peddlers Pavilion.</p>
+  <p class="pprice" id="pprice">${d?`${money(price(p.id,d))} <small style="font-size:14px">for ${dword(d)}${d>1?' · '+perDay(price(p.id,d),d):''}</small>`:`From ${money(price(p.id,1))}/day <mark class="wkb">${weekText(p.id)}</mark>`}</p>
   <div class="spec"><div><small>Wheel size</small><b>26”</b></div><div><small>Speeds</small><b>Single</b></div><div><small>Fit height</small><b>5’2”+</b></div></div>
-  <p class="inc">Included: helmet and lock</p>
+  <div class="inc"><small>Included</small><span><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2.5"/></svg>Lock</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15c0-5.5 4-9 9.5-9S21 10 21 15v1H8l-5-1z"/><path d="M8 16l2.5 4H13M9.5 9.5l2 2.5M14.5 8.8l1.5 2.7"/></svg>Helmet</span></div>
   ${rateTable(p.id,d)}${extra}
   <div class="buy"><p class="sub">Your dates</p><div class="datebox pdates" id="pdates">${$('datebox').innerHTML}</div><button class="btn btn-blue btn-block" id="addbtn" onclick="addSelected()">${d?`Add to booking · ${money(unit)}`:'Pick dates and add'}</button><p class="after">Free delivery for 3 days or more, or free pickup. Choose with your dates.</p></div>
   ${pickupBox(true)}
-  <p class="sub">Description</p><p>Built for 30A’s flat, paved Gulf-front path. The step-through frame makes getting on and off easy at every beach stop and trail access point. 4 to 7 days: $70. Lock and helmet included. Basket available as a $5 add-on ${tag('per day or per booking')}.</p>
-  <p class="sub">Good to know</p><ul style="margin-left:18px;font-size:15px"><li>Return your bikes by the agreed time. Late returns may result in an additional daily charge.</li><li>Cancel at least 48 hours before your start date for a full refund of the item price. No refunds for weather or early returns. ${tag('terms page differs')}</li></ul></div></div>`;
-  $('also').innerHTML=['unisex','baby','combo'].map(k=>card(P[k])).join('');
+  <p class="sub">Description</p><p>Built for 30A’s flat, paved Gulf-front path. The step-through frame makes getting on and off easy at every beach stop and trail access point.</p>
+  <p class="sub">Good to know</p><ul style="margin-left:18px;font-size:15px"><li>Bikes must be returned by the agreed return time. Late returns may result in an additional daily charge.</li><li>Cancellation must be requested at least 48 hours prior to your reservation start date in order to receive a full refund of the item price.</li><li>Peddlers30A does not offer any weather-related refunds and does not offer refunds for early returns. ${tag('terms page differs')}</li></ul></div></div>`;
+  $('also').innerHTML=['combo','baby'].map(k=>card(P[k])).join('');
 }
 function choose(v,on){if(v==='basket')sel.basket=on;else sel.carrier=v==='none'?'':v;renderProduct();const i=$('pg-prod').querySelector(`input[data-v="${v}"]`);if(i)i.focus({preventScroll:true})}
 function addSelected(){const s={...sel};const add=()=>{addLine(s.id,s.basket,s.carrier);renderPage();openCart()};if(!days()){pend=add;openDates();return}add()}
@@ -598,12 +606,12 @@ function openCart(){
   const d=days();
   if(!count()){show('cart','side','My booking',`<div class="empty"><p>Your booking is empty.</p><p style="margin-top:14px"><button class="btn btn-blue" onclick="closeSheet()">See bikes</button></p></div>`);return}
   const q=(l,i,n)=>`<span class="qty"><button onclick="qty('${l}',${i},-1)" aria-label="Remove one">&minus;</button><span>${n}</span><button onclick="qty('${l}',${i},1)" aria-label="Add one">+</button></span>`;
-  const part=(i,k,name,amt)=>`<small>${badge} ${name} ${k==='basket'?money(amt)+' per booking':withDay(amt,days()||1)}${odd(k,days()||1)} <button class="link" onclick="detach(${i},'${k}')" aria-label="Remove ${name}">Remove</button></small>`;
-  const bikes=S.cart.map((c,i)=>{const p=P[c.id];return `<div class="item"><img src="${p.img}" alt=""><div class="mid"><b>${p.n}</b>${isAddon(c.id)?`<small>${badge}</small>`:''}${c.id==='basket'?`<small>${money(BASKET)} per booking</small>`:`<small>Rental ${withDay(price(c.id,d||1),d||1)}${c.q>1?' each':''}</small>`}${c.basket?part(i,'basket','Front basket',BASKET):''}${c.carrier?part(i,c.carrier,P[c.carrier].n,price(c.carrier,d||1)):''}${q('cart',i,c.q)}</div><div class="amt">${money(lineUnit(c,d||1)*c.q)}${odd(c.id,d)}</div></div>`}).join('');
+  const part=(i,k,name,amt)=>`<small>${badge} ${name} ${k==='basket'?money(amt)+'/day '+tag('added once'):withDay(amt,days()||1)}${odd(k,days()||1)} <button class="link" onclick="detach(${i},'${k}')" aria-label="Remove ${name}">Remove</button></small>`;
+  const bikes=S.cart.map((c,i)=>{const p=P[c.id];return `<div class="item"><img src="${p.img}" alt=""><div class="mid"><b>${p.n}</b>${isAddon(c.id)?`<small>${badge}</small>`:''}${c.id==='basket'?`<small>${money(BASKET)}/day</small>`:`<small>Rental ${withDay(price(c.id,d||1),d||1)}${c.q>1?' each':''}</small>`}${c.basket?part(i,'basket','Bike Basket Add-On',BASKET):''}${c.carrier?part(i,c.carrier,P[c.carrier].n,price(c.carrier,d||1)):''}${q('cart',i,c.q)}</div><div class="amt">${money(lineUnit(c,d||1)*c.q)}${odd(c.id,d)}</div></div>`}).join('');
   const gear=S.merch.map((m,i)=>`<div class="item"><img src="${mimg(m.id,m.color)}" alt=""><div class="mid"><b>${merchName(m)}</b>${q('merch',i,m.q)}</div><div class="amt">${money(M[m.id].p*m.q)}</div></div>`).join('');
   const fits=S.cart.map((c,i)=>{if(isAddon(c.id))return'';const p=P[c.id];
     const o=(p.basket&&!c.basket?['basket']:[]).concat(p.hitch&&!c.carrier?CARRIERS:[]);
-    const rows=o.map(k=>`<div class="fitrow"><img src="${P[k].img}" alt=""><span>${k==='basket'?'Front basket':P[k].n}<br>+${k==='basket'?money(BASKET)+' per booking':withDay(price(k,d||1),d||1)}${k==='basket'?'':odd(k,d)}</span><button onclick="attach(${i},'${k}')" aria-label="Add ${k==='basket'?'Front basket':P[k].n} to ${p.n.replace(/"/g,'&quot;')}">Add</button></div>`).join('');
+    const rows=o.map(k=>`<div class="fitrow"><img src="${P[k].img}" alt=""><span>${P[k].n}<br>+${k==='basket'?money(BASKET)+'/day':withDay(price(k,d||1),d||1)}${k==='basket'?'':odd(k,d)}</span><button onclick="attach(${i},'${k}')" aria-label="Add ${P[k].n} to ${p.n.replace(/"/g,'&quot;')}">Add</button></div>`).join('');
     const none=p.basket||p.hitch?'All fitting add-ons are added.':'No add-ons fit this bike.';
     return `<p class="fitfor">For <b>${p.n}</b>${c.q>1?' (adds to 1 of '+c.q+')':''}</p>${rows||`<p style="font-size:13px">${none}</p>`}`}).join('');
   const addons=fits?`<div class="merch"><h3>Add to your bikes</h3><p>${badge} Only what fits each bike is shown. ${tag('which bikes fit')}</p>${fits}</div>`:'';
